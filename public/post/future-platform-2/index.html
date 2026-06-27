@@ -123,7 +123,7 @@
 <p><center>
 
 <iframe
-    id="video_painterly"
+    id="video_stuntisland"
     width="560"
     height="315"
     frameborder="0"
@@ -134,7 +134,7 @@
 <script type="text/javascript">
     var video_url = "https://www.youtube.com/embed/T0YcO25-tKU?vq=hd1080&modestbranding=1&fs=1&rel=0&autoplay=1"
 
-    var embed = document.getElementById("video_painterly")
+    var embed = document.getElementById("video_stuntisland")
     var embed_doc = embed.contentWindow.document;
     embed_doc.write(`
     <html>
@@ -156,6 +156,7 @@
         element.src = url;
     }
     embed_doc.onclick = callback.bind(null, embed, video_url)
+    embed_doc.close();
 </script>
 </center>
 <center style="font-size:small;">
