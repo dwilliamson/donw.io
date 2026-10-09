@@ -67,7 +67,7 @@ img, svg, video { max-width: 100%; height: auto; }
   position: relative;
   max-width: 1180px;
   margin: 28px auto 65px;
-  padding: 72px clamp(22px, 5.8vw, 70px) 72px;
+  padding: 50px clamp(22px, 5.8vw, 70px) 72px; /* same masthead position on every page */
   background: var(--paper);
   background-image:
     linear-gradient(#ffffff0e 1px, transparent 1px),
@@ -75,7 +75,7 @@ img, svg, video { max-width: 100%; height: auto; }
   background-size: 26px 26px;
   box-shadow: var(--shadow);
 }
-.site-page { padding: 50px clamp(24px, 6.5vw, 78px) 76px; }
+.site-page { padding-bottom: 76px; }
 
 /* --------------------------------------------------------------------------
    Masthead (identical on every page)
