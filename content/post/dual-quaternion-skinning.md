@@ -2,6 +2,9 @@
 date = "2012-07-19T12:52:03+01:00"
 draft = false
 title = "Quaternions and Dual Quaternion Skinning"
+topic = "Animation & graphics"
+summary = "Quaternions, their geometric intuition, and practical dual-quaternion skinning in a graphics pipeline."
+thumbnail = "/img/DualQuaternion/dual-quaternion.svg"
 tags = [ "quaternions", "animation" ]
 hasMath = true
 +++

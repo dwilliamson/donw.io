@@ -2,6 +2,9 @@
 date = "2017-05-19T15:21:27+01:00"
 draft = false
 title = "20 Years since Terminal Pacity"
+topic = "Origins & engineering culture"
+summary = "Around the age of 15 I started to code after a family friend gave me a BBC Microcomputer Model B. It was a wonderful machine that showed me where my future lay."
+thumbnail = "/termpac/dosbox_background.png"
 ghcommentid = 13
 +++
 

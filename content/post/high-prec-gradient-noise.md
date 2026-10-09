@@ -2,6 +2,9 @@
 date = "2012-12-17T11:38:22+01:00"
 draft = false
 title = "Very Fast, High-Precision SIMD/GPU Gradient Noise"
+topic = "Graphics & GPU techniques"
+summary = "How shifting the coordinate frame in gradient noise improves precision, enabling fast large-scale procedural noise on GPUs and SIMD hardware."
+thumbnail = "/img/GradientNoise/gradient-noise.png"
 tags = [ "noise", "simd", "gpu" ]
 +++
 

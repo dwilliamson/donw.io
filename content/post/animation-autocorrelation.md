@@ -2,6 +2,9 @@
 date = "2012-08-20T16:07:23+01:00"
 draft = false
 title = "Skeletal Animation Looping with Autocorrelation"
+topic = "Animation & mathematics"
+summary = "Using autocorrelation to find convincing loops inside non-exact motion-capture animation, then cross-fading the seams."
+thumbnail = "/img/AnimLooping/LoopingAnim.gif"
 tags = [ "animation" ]
 hasMath = true
 +++

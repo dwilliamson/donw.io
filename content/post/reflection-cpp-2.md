@@ -2,6 +2,9 @@
 date = "2012-01-03T07:21:58+01:00"
 draft = false
 title = "Reflection in C++, Part2: The Simple Implementation of Splinter Cell"
+topic = "C++ & engine architecture"
+summary = "A detailed look at reflection used to build the Splinter Cell rendering engine, tooling, serialisation and runtime inspection."
+thumbnail = "/img/profiler.gif"
 tags = [ "c++", "reflection" ]
 +++
 

@@ -2,6 +2,9 @@
 date = "2016-10-15T21:45:31+01:00"
 draft = false
 title = "A Convenient Expression for Packed Circle Radius"
+topic = "Mathematics & geometry"
+summary = "In the Tammes problem, distributing points evenly on a sphere is important; the radius of circles placed at those points is often less considered."
+thumbnail = "/img/CirclePacking/snapshot2.png"
 tags = [ "math" ]
 hasMath = true
 +++

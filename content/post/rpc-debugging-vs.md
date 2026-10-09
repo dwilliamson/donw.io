@@ -2,6 +2,9 @@
 date = "2012-02-07T00:27:21+01:00"
 draft = false
 title = "An RPC Debugging Framework with Visual Studio"
+topic = "Tools & engineering"
+summary = "A Visual Studio debugging workflow for a client/server game architecture, including process attachment and startup synchronisation."
+thumbnail = "/img/AttachToProcess.png"
 +++
 
 I used to love [Sublime Text 2](http://www.sublimetext.com/2) (UPDATE: I'm now a [Visual Studio Code](https://code.visualstudio.com/) convert). For me, it does nearly everything a modern C++ code editing platform should do and is constantly moving in a direction that is pleasing to the soul. I've worked with Visual Studio since 1998 for editing my C++ code, and I don't like it. It gets slower year on year, adds many features which are not helpful to your average game developer and consistently ignores our needs as a community.

@@ -2,6 +2,9 @@
 date = "2016-08-25T22:05:56+01:00"
 draft = false
 title = "Mixed Precision GPU Noise with HLSL"
+topic = "Graphics & GPU techniques"
+summary = "A technique for achieving double-resolution noise at speeds close to float arithmetic, by restricting double arithmetic to the ranges where it is needed."
+thumbnail = "/img/GradientNoise/mixed-precision-noise.png"
 tags = [ "noise", "gpu" ]
 +++
 

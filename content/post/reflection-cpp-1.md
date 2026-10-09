@@ -2,6 +2,9 @@
 date = "2011-09-25T23:34:13+01:00"
 draft = false
 title = "Reflection in C++, Part 1: Introduction"
+topic = "C++ & engine architecture"
+summary = "Why reflection matters in C++ game engines, and what becomes possible when type information is available at runtime."
+thumbnail = "/img/Reflection/reflection.svg"
 tags = [ "c++", "reflection" ]
 +++
 

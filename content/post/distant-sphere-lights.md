@@ -2,6 +2,9 @@
 date = "2015-02-11T12:58:23+01:00"
 draft = false
 title = "Distant Spherical Area Light Sources"
+topic = "Graphics & lighting"
+summary = "A small mathematical study of spherical light sources, reducing a shader expression for distant lights to something practical."
+thumbnail = "/img/SphereLights/sphere-light.svg"
 tags = [ "pbr", "lighting" ]
 hasMath = true
 +++

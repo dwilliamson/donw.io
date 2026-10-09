@@ -2,6 +2,9 @@
 date = "2019-02-06T13:13:00+01:00"
 draft = false
 title = "Fast, Constant Time Sphere Indexing, Part 2"
+topic = "Graphics & GPU techniques"
+summary = "The goal is to reduce the final solution from Part 1 even further so that the technique can be used frequently in shaders."
+thumbnail = "/img/SphereIndexing2/summary.png"
 hasMath = true
 ghcommentid = 20
 [twitter]

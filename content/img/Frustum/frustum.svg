@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#073f75"/>
+  <g fill="none" stroke="#7aa5c8" stroke-width="2">
+    <!-- far plane -->
+    <rect x="350" y="70" width="240" height="220"/>
+    <!-- near plane -->
+    <rect x="190" y="140" width="80" height="80"/>
+    <!-- edges from eye through near corners to far corners -->
+    <line x1="80" y1="180" x2="350" y2="70"/>
+    <line x1="80" y1="180" x2="590" y2="70"/>
+    <line x1="80" y1="180" x2="350" y2="290"/>
+    <line x1="80" y1="180" x2="590" y2="290"/>
+  </g>
+  <!-- eye -->
+  <circle cx="80" cy="180" r="7" fill="#f7ffff"/>
+  <!-- the eight frustum points -->
+  <g fill="#9cf4f5">
+    <circle cx="190" cy="140" r="7"/><circle cx="270" cy="140" r="7"/>
+    <circle cx="190" cy="220" r="7"/><circle cx="270" cy="220" r="7"/>
+    <circle cx="350" cy="70" r="9"/><circle cx="590" cy="70" r="9"/>
+    <circle cx="350" cy="290" r="9"/><circle cx="590" cy="290" r="9"/>
+  </g>
+</svg>

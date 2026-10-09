@@ -2,6 +2,10 @@
 date = "2023-09-28T08:18:11+01:00"
 draft = false
 title = "The History of a Future Platform, Part 1: Why"
+topic = "Game-making & its future"
+summary = "My attempt to rethink the way games are made. In 2012, after shipping Fable 3 on Xbox 360 and PC, supporting DLCs and helping the team transition to Unreal Engine 3, I was completely worn down and demoralised."
+thumbnail = "/img/FuturePlatform/Fable2Windmill.jpg"
+featured = true
 tags = [ "website" ]
 ghcommentid = 23
 [twitter]

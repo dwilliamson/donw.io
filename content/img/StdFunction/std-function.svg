@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Consolas, Menlo, monospace">
+  <rect width="640" height="360" fill="#073f75"/>
+  <!-- three kinds of callable -->
+  <g stroke="#7aa5c8" stroke-width="2" fill="#052d54">
+    <rect x="40" y="50" width="250" height="60" rx="6"/>
+    <rect x="40" y="150" width="250" height="60" rx="6"/>
+    <rect x="40" y="250" width="250" height="60" rx="6"/>
+  </g>
+  <g fill="#f7ffff" font-size="24">
+    <text x="60" y="88"><tspan fill="#9cf4f5">void</tspan> Free(int);</text>
+    <text x="60" y="188">obj.Method(int);</text>
+    <text x="60" y="288">[&amp;](int) { ... }</text>
+  </g>
+  <!-- converge into one bindable function -->
+  <g stroke="#9cf4f5" stroke-width="4" fill="none">
+    <path d="M 290 80 C 340 80, 340 180, 380 180"/>
+    <path d="M 290 180 L 380 180"/>
+    <path d="M 290 280 C 340 280, 340 180, 380 180"/>
+  </g>
+  <polygon points="400,180 376,166 376,194" fill="#9cf4f5"/>
+  <rect x="410" y="135" width="200" height="90" rx="6" fill="#9cf4f5" stroke="#f7ffff" stroke-width="2"/>
+  <g fill="#073f75" font-size="24" font-weight="bold">
+    <text x="428" y="172">Function</text>
+    <text x="428" y="205">&lt;void(int)&gt;</text>
+  </g>
+</svg>

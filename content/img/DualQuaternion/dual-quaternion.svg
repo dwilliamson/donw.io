@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#073f75"/>
+  <!-- skin: a bent limb drawn as a thick stroke, the volume the bones drive -->
+  <path d="M 90 250 L 300 150 L 540 230" fill="none" stroke="#9cf4f5" stroke-opacity="0.18" stroke-width="110" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- rotation arcs around the joint: the quaternion -->
+  <g fill="none" stroke="#7aa5c8" stroke-width="2">
+    <ellipse cx="300" cy="150" rx="95" ry="38" transform="rotate(-20 300 150)"/>
+    <ellipse cx="300" cy="150" rx="38" ry="95" transform="rotate(-20 300 150)"/>
+    <circle cx="300" cy="150" r="95"/>
+  </g>
+  <!-- bones -->
+  <g stroke="#f7ffff" stroke-width="10" stroke-linecap="round">
+    <line x1="90" y1="250" x2="300" y2="150"/>
+    <line x1="300" y1="150" x2="540" y2="230"/>
+  </g>
+  <!-- joints -->
+  <g fill="#9cf4f5" stroke="#073f75" stroke-width="4">
+    <circle cx="90" cy="250" r="16"/>
+    <circle cx="300" cy="150" r="20"/>
+    <circle cx="540" cy="230" r="16"/>
+  </g>
+</svg>

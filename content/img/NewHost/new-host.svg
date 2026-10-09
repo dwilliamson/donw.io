@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#073f75"/>
+  <!-- server rack -->
+  <g stroke="#7aa5c8" stroke-width="2" fill="#052d54">
+    <rect x="60" y="70" width="170" height="60" rx="4"/>
+    <rect x="60" y="150" width="170" height="60" rx="4"/>
+    <rect x="60" y="230" width="170" height="60" rx="4"/>
+  </g>
+  <g fill="#9cf4f5">
+    <circle cx="90" cy="100" r="7"/><circle cx="90" cy="180" r="7"/><circle cx="90" cy="260" r="7"/>
+  </g>
+  <g stroke="#7aa5c8" stroke-width="4" stroke-linecap="round">
+    <line x1="120" y1="100" x2="200" y2="100"/>
+    <line x1="120" y1="180" x2="200" y2="180"/>
+    <line x1="120" y1="260" x2="200" y2="260"/>
+  </g>
+  <!-- link to the site -->
+  <line x1="245" y1="180" x2="300" y2="180" stroke="#9cf4f5" stroke-width="5"/>
+  <polygon points="322,180 296,166 296,194" fill="#9cf4f5"/>
+  <!-- the wordmark -->
+  <text x="345" y="205" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="900" fill="#f7ffff" letter-spacing="-4">donw.io</text>
+  <rect x="345" y="222" width="258" height="6" fill="#9cf4f5"/>
+</svg>

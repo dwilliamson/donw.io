@@ -2,6 +2,9 @@
 date = "2016-06-19T21:48:11+01:00"
 draft = false
 title = "A New Host, Server and Site Generator"
+topic = "Tools & web infrastructure"
+summary = "A return to the site after its old domain went dark, with changes to hosting, domains and the generation workflow."
+thumbnail = "/img/NewHost/new-host.svg"
 tags = [ "website" ]
 +++
 

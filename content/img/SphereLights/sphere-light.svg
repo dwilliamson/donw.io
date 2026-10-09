@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <radialGradient id="g" cx="40%" cy="35%" r="65%">
+      <stop offset="0" stop-color="#f7ffff"/>
+      <stop offset="0.55" stop-color="#9cf4f5"/>
+      <stop offset="1" stop-color="#3d8fb8"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="#073f75"/>
+  <!-- light cone from the sphere to the shaded point -->
+  <polygon points="190,300 466,40 466,200" fill="#9cf4f5" fill-opacity="0.12"/>
+  <g stroke="#7aa5c8" stroke-width="2" fill="none">
+    <line x1="190" y1="300" x2="466" y2="40"/>
+    <line x1="190" y1="300" x2="466" y2="200"/>
+    <line x1="190" y1="300" x2="466" y2="120" stroke-dasharray="8 8"/>
+  </g>
+  <!-- the spherical light -->
+  <circle cx="466" cy="120" r="80" fill="url(#g)"/>
+  <!-- surface and normal -->
+  <line x1="40" y1="300" x2="600" y2="300" stroke="#7aa5c8" stroke-width="3"/>
+  <line x1="190" y1="300" x2="190" y2="210" stroke="#f7ffff" stroke-width="3"/>
+  <polygon points="190,200 181,218 199,218" fill="#f7ffff"/>
+  <circle cx="190" cy="300" r="8" fill="#9cf4f5"/>
+</svg>

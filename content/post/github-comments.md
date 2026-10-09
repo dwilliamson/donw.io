@@ -2,6 +2,9 @@
 date = "2017-04-21T20:30:00+01:00"
 draft = false
 title = "Replacing Disqus with Github Comments"
+topic = "Tools & web infrastructure"
+summary = "I considered removing comments from the blog after looking into Disqus load-time behaviour and seeing what it was imposing on visitors."
+thumbnail = "/img/GithubComments/LoadLog.png"
 tags = [ "blog" ]
 ghcommentid = 1
 +++

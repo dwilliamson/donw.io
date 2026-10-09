@@ -2,6 +2,9 @@
 date = "2016-10-23T19:14:32+01:00"
 draft = false
 title = "Three Methods to Extract Frustum Points"
+topic = "Mathematics & geometry"
+summary = "Getting frustum points in world space is useful for debug visualisation or building a coarse volume around a partition in your frustum."
+thumbnail = "/img/Frustum/frustum.svg"
 tags = [ "math" ]
 hasMath = true
 +++

@@ -2,6 +2,9 @@
 date = "2018-11-21T14:27:21+01:00"
 draft = false
 title = "Fast, Constant Time Sphere Indexing, Part 1"
+topic = "Graphics & GPU techniques"
+summary = "Map any 3D point on or above a triangle-subdivided sphere to a triangle index in constant time, without recursion, table lookups or complicated branching logic."
+thumbnail = "/img/SphereIndexing/summary.png"
 hasMath = true
 ghcommentid = 18
 [twitter]

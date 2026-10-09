@@ -2,6 +2,9 @@
 date = "2023-10-05T19:35:05+01:00"
 draft = false
 title = "The History of a Future Platform, Part 2: Stunt Island"
+topic = "Game-making & its future"
+summary = "I'm a late 80s to late 90s gamer: some of my most imprinted memories come from that period. I remember vividly two incredible WOW! moments that changed my life."
+thumbnail = "/img/FuturePlatform/2/city.png"
 tags = [ "website" ]
 ghcommentid = 24
 [twitter]

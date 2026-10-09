@@ -2,6 +2,9 @@
 date = "2016-10-06T00:04:20+01:00"
 draft = true
 title = "A Simpler, Bindable std::function"
+topic = "C++ & engine architecture"
+summary = "A smaller, bindable alternative to std::function for the common cases a game engine actually needs."
+thumbnail = "/img/StdFunction/std-function.svg"
 tags = [ "c++" ]
 +++
 
