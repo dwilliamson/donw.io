@@ -466,26 +466,10 @@ img, svg, video { max-width: 100%; height: auto; }
 /* Comments (GitHub issues, rendered client-side) -------------------------- */
 .comments { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 18px; }
 .comments-title { font-size: var(--label-size); letter-spacing: var(--label-track); font-weight: var(--label-weight); text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
-.comments .btn {
-  display: inline-block;
-  margin: 0 0 16px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-}
-.comments .btn:hover { border-color: var(--accent); color: var(--accent); }
-#gh-comments-list > div {
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  border: 1px solid var(--code-edge);
-  background: #ffffff0a;
-  font-size: 14px;
-  line-height: 1.5;
-}
-#gh-comments-list img { vertical-align: middle; margin-right: 8px; border-radius: 50%; }
-#gh-comments-list b a { text-decoration: none; }
+/* utterances renders into an iframe wrapped in .utterances; align it with the prose column */
+.comments .utterances { max-width: none; margin: 0; }
+.comments noscript p { font-size: 13px; color: var(--muted); }
+.comments noscript a { color: #aaf6ff; }
 
 /* --------------------------------------------------------------------------
    About / CV

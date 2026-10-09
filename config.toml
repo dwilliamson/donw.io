@@ -11,6 +11,8 @@ tag = "tags"
  description = "Don Williamson, Game Technology and GPU Driver Programmer"
  # Masthead wordmark
  wordmark = "donw.io"
+ # GitHub repo whose issues hold the comments (utterances app must be installed on it)
+ comments_repo = "dwilliamson/donw.io"
 
 # Masthead links, in order
 [[params.links]]

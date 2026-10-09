@@ -1,8 +1,19 @@
-<section id="gh-comments" class="comments">
+{{- /* Comments via utterances (https://utteranc.es), stored as GitHub issue
+     comments on the site repo. Posts that predate this carry the issue number
+     in `ghcommentid`; newer posts map by path and get an issue created on the
+     first comment. Set `comments = false` in front matter to switch off. */ -}}
+<section class="comments">
   <h2 class="comments-title">Comments</h2>
-  <div id="gh-comments-list"></div>
-  <a href="javascript:void(0)" id="gh-load-comments" class="btn" style="display:none">Load more comments</a>
+  <script src="https://utteranc.es/client.js"
+          repo="{{ .Site.Params.comments_repo }}"
+          {{- with .Params.ghcommentid }}
+          issue-number="{{ . }}"
+          {{- else }}
+          issue-term="pathname"
+          {{- end }}
+          theme="dark-blue"
+          crossorigin="anonymous"
+          async>
+  </script>
+  <noscript><p>Comments are stored as <a href="https://github.com/{{ .Site.Params.comments_repo }}/issues">GitHub issues</a> and need JavaScript to show here.</p></noscript>
 </section>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="{{ "/js/github-comments.js" | relURL }}"></script>
-<script>DoGithubComments({{ .Params.ghcommentid }});</script>

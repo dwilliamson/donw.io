@@ -26,5 +26,5 @@
   <a href="{{ "/" | relURL }}">&larr; All articles</a>
 </footer>
 
-{{ if .Params.ghcommentid }}{{ partial "comments.html" . }}{{ end }}
+{{ if and .Site.Params.comments_repo (ne .Params.comments false) }}{{ partial "comments.html" . }}{{ end }}
 {{ end }}
