@@ -1,0 +1,7 @@
+{{- /* Page-level scripts. Everything is conditional so plain posts load nothing but Prism. */ -}}
+<script src="{{ "/js/prism.js" | relURL }}"></script>
+{{- if .Params.hasMath }}
+<script src="{{ "/extern/katex/0.6.0/katex.min.js" | relURL }}"></script>
+<script src="{{ "/extern/katex/0.6.0/auto-render.min.js" | relURL }}"></script>
+<script>renderMathInElement(document.body);</script>
+{{- end }}

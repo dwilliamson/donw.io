@@ -1,0 +1,8 @@
+<section id="gh-comments" class="comments">
+  <h2 class="comments-title">Comments</h2>
+  <div id="gh-comments-list"></div>
+  <a href="javascript:void(0)" id="gh-load-comments" class="btn" style="display:none">Load more comments</a>
+</section>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="{{ "/js/github-comments.js" | relURL }}"></script>
+<script>DoGithubComments({{ .Params.ghcommentid }});</script>

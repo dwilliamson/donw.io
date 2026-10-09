@@ -1,0 +1,70 @@
+{{ define "main" }}
+{{- $cv := hugo.Data.cv -}}
+<div class="about">
+  <div class="intro">
+    <div>
+      <h1>{{ .Site.Params.author }}</h1>
+      {{ with .Params.role }}<div class="role">{{ . }}</div>{{ end }}
+      {{ with .Params.location }}<div class="intro-meta">{{ . }}</div>{{ end }}
+    </div>
+  </div>
+  <div class="expertise">{{ .Content }}</div>
+
+  <div class="index">
+    <a href="#commercial">Commercial projects</a>
+    <a href="#opensource">Open source</a>
+    <a href="#recognition">Awards, patents &amp; publications</a>
+    <a href="#technical">Technical experience</a>
+  </div>
+
+  <section id="commercial">
+    <h2>Commercial projects</h2>
+    <div class="scroll"><table class="overview">
+      <thead><tr><th>Project</th><th>Studio / publisher</th><th>Platform</th><th>Role</th></tr></thead>
+      <tbody>
+      {{- range $cv.commercial }}
+      <tr><td class="project">{{ .project | safeHTML }}</td><td>{{ .studio | safeHTML }}</td><td>{{ .platform | safeHTML }}</td><td>{{ .role | safeHTML }}</td></tr>
+      {{- end }}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="opensource">
+    <h2>Open source</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Project</th><th>Role / platform</th><th>Description</th></tr></thead>
+      <tbody>
+      {{- range $cv.opensource }}
+      <tr><td class="project">{{ .project | safeHTML }}</td><td>{{ .role | safeHTML }}</td><td>{{ .description | safeHTML }}</td></tr>
+      {{- end }}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="recognition">
+    <h2>Awards, patents &amp; publications</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Year</th><th>Recognition</th><th>Details</th></tr></thead>
+      <tbody>
+      {{- range $cv.recognition }}
+      <tr><td>{{ .year }}</td><td class="project">{{ .title | safeHTML }}</td><td>{{ .details | safeHTML }}</td></tr>
+      {{- end }}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="technical">
+    <h2>Technical experience</h2>
+    <div class="scroll"><table class="detail-table">
+      <thead><tr><th>Company</th><th>Project / position</th><th>Work</th></tr></thead>
+      <tbody>
+      {{- range $cv.technical }}
+      <tr><td class="org">{{ .company | safeHTML }}</td><td class="project">{{ .project | safeHTML }}</td><td class="detail">{{ .work | safeHTML }}</td></tr>
+      {{- end }}
+      </tbody>
+    </table></div>
+  </section>
+
+  {{ with .Params.footnote }}<footer class="footer">{{ . }}</footer>{{ end }}
+</div>
+{{ end }}

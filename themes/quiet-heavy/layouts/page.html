@@ -1,0 +1,30 @@
+{{ define "main" }}
+<header class="article-head">
+  <div><h1>{{ .Title }}</h1></div>
+  <div class="meta-panel">
+    <b><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></b>
+  </div>
+</header>
+<div class="rule"></div>
+
+<div class="article-layout">
+  <article class="prose">
+    <h2 id="intro">Article</h2>
+    {{ .Content }}
+  </article>
+  <aside class="side">
+    <div class="group">
+      <h3>Contents</h3>
+      <a href="#intro">Article</a>
+      {{ if .Fragments.Headings }}{{ .TableOfContents }}{{ end }}
+    </div>
+    {{ partial "related.html" . }}
+  </aside>
+</div>
+
+<footer class="bottom">
+  <a href="{{ "/" | relURL }}">&larr; All articles</a>
+</footer>
+
+{{ if .Params.ghcommentid }}{{ partial "comments.html" . }}{{ end }}
+{{ end }}

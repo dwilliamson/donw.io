@@ -1,0 +1,11 @@
+<header class="mast">
+  <div><a class="logo" href="{{ "/" | relURL }}">{{ .Site.Params.wordmark | default .Site.Title }}</a></div>
+  <div class="mast-right">
+    <strong>{{ .Site.Params.author }}</strong>
+    <nav class="toplinks" aria-label="Main navigation">
+      {{- range .Site.Params.links }}
+      <a href="{{ .url | relURL }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ with .icon }}{{ partial "icon.html" . }}{{ end }}{{ .name }}</a>
+      {{- end }}
+    </nav>
+  </div>
+</header>

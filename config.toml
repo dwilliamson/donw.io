@@ -1,6 +1,7 @@
 baseurl = "https://donw.io/"
 locale = "en-us"
-title = "Gazoo.vrv"
+title = "donw.io"
+theme = "quiet-heavy"
 
 [taxonomies]
 tag = "tags"
@@ -8,10 +9,35 @@ tag = "tags"
 [params]
  author = "Don Williamson"
  description = "Don Williamson, Game Technology and GPU Driver Programmer"
- twitter = "Donzanoid"
- github = "dwilliamson"
- github2 = "Celtoys"
- bitbucket = "dwilliamson"
+ # Masthead wordmark
+ wordmark = "donw.io"
+
+# Masthead links, in order
+[[params.links]]
+ name = "About"
+ url = "/about/"
+ icon = "person"
+[[params.links]]
+ name = "GitHub"
+ url = "https://github.com/dwilliamson"
+ icon = "github"
+[[params.links]]
+ name = "Celtoys"
+ url = "https://github.com/Celtoys"
+ icon = "github"
+[[params.links]]
+ name = "Gists"
+ url = "https://gist.github.com/dwilliamson"
+ icon = "gist"
+[[params.links]]
+ name = "Bluesky"
+ url = "https://bsky.app/profile/donw.bsky.social"
+ icon = "bluesky"
+[[params.links]]
+ name = "Twitter"
+ url = "https://twitter.com/Donzanoid"
+ icon = "twitter"
+
 [markup]
   [markup.goldmark.renderer]
     # Posts contain raw HTML (<center>, <img>, <iframe>, ...)
@@ -28,3 +54,6 @@ tag = "tags"
   [markup.goldmark.extensions.typographer]
     # Keep straight quotes and dashes as written (matches the previous renderer)
     disable = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3

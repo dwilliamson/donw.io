@@ -1,0 +1,45 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $title := .Site.Title }}{{ if not .IsHome }}{{ $title = printf "%s · %s" .Title .Site.Title }}{{ end }}
+  {{- $desc := .Site.Params.description }}{{ if .IsPage }}{{ with .Params.summary }}{{ $desc = . }}{{ end }}{{ end }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <meta name="author" content="{{ .Site.Params.author }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- with .Site.Home.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">
+  {{- end }}
+  <link rel="icon" href="{{ "/favicon.ico" | relURL }}?v=3">
+  <link rel="me" href="https://mastodon.social/@Donzanoid">
+
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:description" content="{{ $desc }}">
+  {{- with .Params.thumbnail }}
+  <meta property="og:image" content="{{ . | absURL }}">
+  {{- end }}
+  {{- if .IsPage }}
+  <meta property="article:author" content="{{ .Site.Params.author }}">
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+  {{- end }}
+  {{ partial "twitter-card" . }}
+  {{ hugo.Generator }}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="{{ "/css/syntax-highlighting.css" | relURL }}">
+  {{- with resources.Get "css/site.css" }}{{ with . | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}{{ end }}
+  {{- if .Params.hasMath }}
+  <link rel="stylesheet" href="{{ "/extern/katex/0.6.0/katex.min.css" | relURL }}">
+  {{- end }}
+  {{- if .HasShortcode "dygraph" }}
+  {{- /* The dygraph shortcode runs inline, so the library must be loaded before the content. */}}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dygraph/1.1.1/dygraph-combined-dev.js"></script>
+  {{- end }}
+</head>

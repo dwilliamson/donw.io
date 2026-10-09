@@ -1,1 +1,1 @@
-call "%~dp0hugo.cmd" -t hugo-theme-blueberry-detox
+call "%~dp0hugo.cmd"

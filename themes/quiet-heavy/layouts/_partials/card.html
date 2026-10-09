@@ -1,0 +1,10 @@
+<article class="post{{ if .Params.featured }} featured{{ end }}">
+  {{- with .Params.thumbnail }}
+  <a class="thumb" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ . | relURL }}" alt="" loading="lazy">
+  </a>
+  {{- end }}
+  <div class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></div>
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ .Params.summary | default (.Summary | plainify) }}</p>
+</article>

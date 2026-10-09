@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+{{ partial "head.html" . }}
+<body>
+<div class="site{{ if .IsPage }} site-page{{ end }}">
+{{ partial "masthead.html" . }}
+<main class="content">
+{{ block "main" . }}{{ end }}
+</main>
+</div>
+{{ partial "scripts.html" . }}
+</body>
+</html>

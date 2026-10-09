@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{- $posts := where (where .Site.RegularPages "Section" "post") "Params.hidden" "ne" true -}}
+{{- $featured := where $posts "Params.featured" true -}}
+{{- $rest := complement $featured $posts -}}
+<div class="mag-grid">
+  {{- range $featured }}{{ partial "card.html" . }}{{ end }}
+  {{- range $rest }}{{ partial "card.html" . }}{{ end }}
+</div>
+{{ end }}

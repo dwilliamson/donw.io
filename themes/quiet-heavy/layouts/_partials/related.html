@@ -1,0 +1,22 @@
+{{- /* "More articles": up to six other posts, same topic first, then newest. */ -}}
+{{- $cur := . -}}
+{{- $pool := where (where .Site.RegularPages "Section" "post") "Params.hidden" "ne" true -}}
+{{- $pool = complement (slice $cur) $pool -}}
+{{- $same := where $pool "Params.topic" $cur.Params.topic -}}
+{{- $rest := complement $same $pool -}}
+{{- $related := first 6 ($same | append $rest) -}}
+{{- with $related }}
+<div class="discovery">
+  <h3>More articles</h3>
+  <div class="discovery-grid">
+    {{- range . }}
+    <a class="discovery-card" href="{{ .RelPermalink }}">
+      {{- with .Params.thumbnail }}<img class="rec-thumb" src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+      <span class="rec-eyebrow">{{ .Date.Format "2006" }}</span>
+      <span class="rec-title">{{ .Title }}</span>
+    </a>
+    {{- end }}
+  </div>
+  <a class="discovery-all" href="{{ "/" | relURL }}">All articles &nearr;</a>
+</div>
+{{- end }}

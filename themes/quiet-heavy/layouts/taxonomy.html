@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="issue-strip">
+  <span>{{ .Title }}</span>
+  <span>{{ len .Pages }} {{ if eq (len .Pages) 1 }}tag{{ else }}tags{{ end }}</span>
+</div>
+<ul class="term-list">
+  {{- range .Pages.ByTitle }}
+  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="count">{{ len .Pages }}</span></li>
+  {{- end }}
+</ul>
+<footer class="bottom"><a href="{{ "/" | relURL }}">&larr; All articles</a></footer>
+{{ end }}

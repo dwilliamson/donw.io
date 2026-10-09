@@ -1,0 +1,359 @@
+{
+ "commercial": [
+  {
+   "project": "Realtime Holograms",
+   "studio": "Pacific Light &amp; Hologram",
+   "platform": "Custom Hardware",
+   "role": "Head of Rendering"
+  },
+  {
+   "project": "Protoverse",
+   "studio": "Celtoys",
+   "platform": "PC",
+   "role": "Creator / Designer / Programmer"
+  },
+  {
+   "project": "King of Meat",
+   "studio": "Glowmade / Amazon",
+   "platform": "PS5, PS4, Xbox, Switch, iOS",
+   "role": "Lead RHI Programmer"
+  },
+  {
+   "project": "Rustbuckets",
+   "studio": "Glowmade",
+   "platform": "PC, Xbox One",
+   "role": "Senior Engine Programmer"
+  },
+  {
+   "project": "AI Worlds Simulation",
+   "studio": "Google DeepMind",
+   "platform": "PC Linux",
+   "role": "Unity Engine Programmer"
+  },
+  {
+   "project": "AI Worlds Prototype",
+   "studio": "Google DeepMind",
+   "platform": "PC Linux",
+   "role": "UE4 Engine Programmer"
+  },
+  {
+   "project": "DeepMind Lab",
+   "studio": "Google DeepMind",
+   "platform": "PC Linux",
+   "role": "idTech 3 Engine Programmer"
+  },
+  {
+   "project": "WonderWorlds",
+   "studio": "Glowmade",
+   "platform": "iOS, Xbox One",
+   "role": "Senior Engine Programmer"
+  },
+  {
+   "project": "No Man’s Sky NEXT",
+   "studio": "Hello Games",
+   "platform": "Xbox One, PS4, VR",
+   "role": "Senior Engine Programmer"
+  },
+  {
+   "project": "Dauntless",
+   "studio": "Phoenix Labs",
+   "platform": "PC, Xbox One",
+   "role": "Senior Engine Programmer"
+  },
+  {
+   "project": "No Man’s Sky",
+   "studio": "Hello Games",
+   "platform": "PC",
+   "role": "Senior Engine Programmer"
+  },
+  {
+   "project": "Rome: Total War 2",
+   "studio": "SEGA",
+   "platform": "PC",
+   "role": "Lead Engine Programmer"
+  },
+  {
+   "project": "Fable Heroes",
+   "studio": "Microsoft Lionhead",
+   "platform": "Xbox 360",
+   "role": "Co-creator/Engine Lead"
+  },
+  {
+   "project": "Fable 3",
+   "studio": "Microsoft Lionhead",
+   "platform": "Xbox 360, PC",
+   "role": "Lead Engine Programmer"
+  },
+  {
+   "project": "Fable 2",
+   "studio": "Microsoft Lionhead",
+   "platform": "Xbox 360",
+   "role": "Senior Engine Programmer"
+  },
+  {
+   "project": "Splinter Cell: Blacklist",
+   "studio": "Ubisoft",
+   "platform": "Xbox 360, PC",
+   "role": "Conviction Engine Reuse"
+  },
+  {
+   "project": "Splinter Cell: Conviction",
+   "studio": "Ubisoft",
+   "platform": "Xbox 360, PC",
+   "role": "Engine Lead Creator"
+  },
+  {
+   "project": "Advent Shadow",
+   "studio": "Full Fat / Majesco",
+   "platform": "PSP",
+   "role": "CTG/Game Lead Programmer"
+  },
+  {
+   "project": "Black &amp; White",
+   "studio": "Full Fat / Lionhead",
+   "platform": "PSP, NDS",
+   "role": "CTG Lead Programmer"
+  },
+  {
+   "project": "Ms. Pacman",
+   "studio": "Full Fat / Namco",
+   "platform": "PSP",
+   "role": "Prototype Lead Programmer"
+  },
+  {
+   "project": "Marvel Avengers",
+   "studio": "Full Fat / EA",
+   "platform": "PSP",
+   "role": "Lead Programmer"
+  },
+  {
+   "project": "Aliens",
+   "studio": "Full Fat",
+   "platform": "PC",
+   "role": "Lead Programmer"
+  },
+  {
+   "project": "Dinosaur Zoo",
+   "studio": "Sony",
+   "platform": "PS2",
+   "role": "Engine Programmer"
+  },
+  {
+   "project": "Flintstones Viva Rock Vegas",
+   "studio": "Full Fat / Universal",
+   "platform": "Dreamcast",
+   "role": "Lead Programmer"
+  },
+  {
+   "project": "Army Men: Air Attack",
+   "studio": "Aqua Pacific / 3DO",
+   "platform": "PC",
+   "role": "Playstation Emulator Programmer"
+  },
+  {
+   "project": "Army Men: Sarge’s Heroes",
+   "studio": "Aqua Pacific / 3DO",
+   "platform": "PC",
+   "role": "Playstation Emulator Programmer"
+  },
+  {
+   "project": "Lucky Luke",
+   "studio": "Aqua Pacific / Infogrames",
+   "platform": "PC",
+   "role": "Lead Programmer"
+  },
+  {
+   "project": "V-Rally",
+   "studio": "Aqua Pacific / Infogrames",
+   "platform": "PC, Arcade",
+   "role": "Programmer"
+  },
+  {
+   "project": "Terminal Pacity",
+   "studio": "Shareware",
+   "platform": "PC",
+   "role": "Creator / Designer / Programmer"
+  }
+ ],
+ "opensource": [
+  {
+   "project": "<a href=\"https://github.com/Celtoys/Remotery\">Remotery</a>",
+   "role": "Creator",
+   "description": "Real-time CPU/GPU Profiler, 3k stars, used on 100s of games and Universities"
+  },
+  {
+   "project": "<a href=\"https://github.com/Celtoys/clReflect\">clReflect</a>",
+   "role": "PC",
+   "description": "LLVM-based C++ Reflection, the original OSS that inspired many more"
+  },
+  {
+   "project": "<a href=\"https://github.com/dwilliamson/SHTest\">SHTest</a>",
+   "role": "Author / C",
+   "description": "Spherical harmonic lighting experiment covering direct, shadowed, indirect and subsurface lighting."
+  },
+  {
+   "project": "<a href=\"https://github.com/dwilliamson/SHRotation\">SHRotation</a>",
+   "role": "Author / C++",
+   "description": "Real spherical harmonic rotation implementations based on Ivanic/Ruedenberg and Choi."
+  },
+  {
+   "project": "<a href=\"https://github.com/dwilliamson/TahitiGameLanguage\">TahitiGameLanguage</a>",
+   "role": "Author / C++",
+   "description": "State-machine-based game programming language from around 2000, with similarities to C++, Java and UnrealScript."
+  },
+  {
+   "project": "<a href=\"https://github.com/dwilliamson/dcpu16.js\">dcpu16.js</a>",
+   "role": "Author / JavaScript",
+   "description": "In-browser DCPU-16 machine editor with syntax highlighting, assembler and debugger."
+  },
+  {
+   "project": "<a href=\"https://github.com/Celtoys/ComputeBridge\">ComputeBridge</a>",
+   "role": "Author / C",
+   "description": "Intermediate compute language and source transformation tools targeting both CUDA and OpenCL, built around a lightweight lexer, parser and AST."
+  }
+ ],
+ "recognition": [
+  {
+   "year": "2026",
+   "title": "<a href=\"https://patents.google.com/patent/US12579919B2/en\">US Patent 12,579,919</a>",
+   "details": "Co-inventor — <em>Holographically displaying three-dimensional objects</em>. Granted March 17, 2026. Assignee: Pacific Light &amp; Hologram, Inc."
+  },
+  {
+   "year": "2016",
+   "title": "<a href=\"https://gameenginegems.com/geg3.php\">Game Engine Gems 3 — Chapter 6</a>",
+   "details": "Author of <em>Buffer-Free Generation of Triangle Strip Cube Vertices</em>, pp. 85–90. Edited by Eric Lengyel; A K Peters / CRC Press."
+  },
+  {
+   "year": "2009",
+   "title": "<a href=\"https://www.bafta.org/awards/games/action-and-adventure/\">BAFTA Games — Action &amp; Adventure</a>",
+   "details": "<em>Fable II</em>, winner. Award credited to the Lionhead Studios development team / Microsoft Game Studios."
+  }
+ ],
+ "technical": [
+  {
+   "company": "Pacific Light &amp; Hologram",
+   "project": "Real-time Holographic Display - Head of Rendering",
+   "work": "Leading the rendering team on a new class of real-time hardware, a medium with no established rendering practices. Responsible for the complete graphics stack from the hardware interface upward, the tools around it and the API that programmers build scenes with. Research into visibility and image-formation problems that do not exist on a conventional display, alongside direction of all internal engineering infrastructure, build and test processes."
+  },
+  {
+   "company": "Celtoys",
+   "project": "Protoverse",
+   "work": "Custom, real planetary-scale voxel rendering engine (6,000km radius) with multi-user, non-destructive, brush-based editing from the planet’s core to thousands of miles in space. In-world, realtime, iterative coding of behaviours in C#, supporting custom avatars, vehicles or entire new gameplay and world experiences. UDP-networked platform with physics and automatic property replication. Matchmaking and NAT punch-through servers written in Go. PBR environment lighting at planetary-scale with custom atmosphere and post-processing pipeline. Platform and business director. Investment courting and presentation over a period of many months."
+  },
+  {
+   "company": "Glowmade",
+   "project": "King of Meat (Amazon Games)",
+   "work": "Custom Render Hardware Interface (RHI) for existing engine, creating the backend implementations for D3D11 (PC), D3D12 (PC and Xbox) and Gnm/Agc (Playstation). Support for other programmers working on OpenGL (Android), Metal (iOS) and NVN (Switch) backends. Main engine core code additions (e.g. shader compiler, material system, lighting engine) and post-processing implementations (e.g. screen-space reflections)."
+  },
+  {
+   "company": "Glowmade",
+   "project": "Rustbuckets (EA) - Engine Programmer Consultant",
+   "work": "Real-time voxel ray-tracing for Ambient Occlusion and Global Illumination with Temporal Reprojection. Multi-platform compute shader backend."
+  },
+  {
+   "company": "Google DeepMind",
+   "project": "DeepMind Labs and WIP Projects - Quake 3, UE4 and Unity Performance Programmer (Contract, 2 days per week)",
+   "work": "Low-level engine performance improvements for many simulations running 1000+ frames per second each. Re-implementations of core simulation code in each engine to hit performance targets. Many performance tools to help myself and others see where each engine and their simulations were spending time. Extension of Q3RAD for adaptive radiosity CPU lightmap baking across many cores."
+  },
+  {
+   "company": "Glowmade",
+   "project": "WonderWorlds - Engine Programmer (Contract, 3 days per week)",
+   "work": "Mobile-friendly (iOS) PBR lighting pipeline, shadow mapping, decals, wang-tiled auto-segmented unique texturing. iOS9-compatibile real-time voxel cone-traced ambient occlusion and global illumination. Interlaced reprojection rendering for Apple Retina display resolutions. Depth of field and other rendering effects. Performance, bug fixing and engine refactoring. Additions to existing Metal backend renderer."
+  },
+  {
+   "company": "Phoenix Labs",
+   "project": "Dauntless - UE4 Engine Programmer (Contract, 3 days per week)",
+   "work": "UE4 technical guidance, training of artists to use modern PBR lighting models. Anisotropic lighting, shell mapping, parallax occlusion mapping, painterly raycast light shafts. Load-time voxel cone-traced ambient occlusion and global illumination to replace UE4 incomplete/slow solutions. Volume ambient occlusion to replace UE4 slow DFAO. Many low-level UE4 performance improvements."
+  },
+  {
+   "company": "Hello Games",
+   "project": "No Mans Sky - Engine Programmer (Contract, 2 days per week)",
+   "work": "PC platform performance and compatibility for OpenGL across all vendors. Driver-agnostic shader caching to improve performance on newly-visited planets. General bug fixing and aid to help ship the game."
+  },
+  {
+   "company": "SEGA / The Creative Assembly",
+   "project": "Rome: Total War 2 - Engine Programmer / Interim Lead (Contract, full time)",
+   "work": "Engine programming and interim leadership. Essential contributions to receiving 3rd party funding. Procedural Virtual Texture implementation for landscape. 100x performance improvement with 5x draw distance. Web-based real-time CPU and GPU profiler for quickly identifying performance problems. Many smaller optimisations and lots of multiple platform compatibility work."
+  },
+  {
+   "company": "Lionhead / Microsoft Game Studios",
+   "project": "Fable Heroes - Co-creator / Lead Engine Programmer",
+   "work": "This project was started in our spare time; Microsoft turned it into a key franchise Arcade release. Cartoon shading techniques embedded within the Fable engine to sell the concept to Senior Management. Paint brush style painterly rendering for levels (large scale particle rendering with GPU sorting)."
+  },
+  {
+   "company": "Lionhead / Microsoft Game Studios",
+   "project": "Fable 3 (and DLCs) - Lead Engine Programmer",
+   "work": "Management and direction of the Fable engine, scheduling and career management of engine team members. Offline, GPU-driven, distributed GI Lighting pre-processor, lightmap runtime, unwrapping tools and streaming. Temporal super-sampling, GPU Hierarchical Occlusion Mapping, Runtime texture atlasing for texture streaming. Many performance and visual improvements to account for larger levels, extensive debugging tools. Improved communication between engine and other departments, boosting productivity in many measurable ways."
+  },
+  {
+   "company": "Lionhead / Microsoft Game Studios",
+   "project": "Fable 2 (and DLCs) - Senior Engine Programmer (Contract, full time)",
+   "work": "Occlusion culling visibility system and scenegraph, optimal spatial grid, main-light shadow culling. Dynamic light-batching, core renderer implementation rewrites, shader optimisations. Co-ordination with MGS and Lionhead, identifying key performance issues and directing optimisation tasks."
+  },
+  {
+   "company": "Ubisoft Montreal",
+   "project": "Splinter Cell: Conviction - Engine Programmer",
+   "work": "Owned the design and implementation of the new SC5 graphics engine with direction for content teams. Multi-threaded interface, UE2.5 integration, visibility system, texture and database tools, various editor views. Direct light caching, Voronoi-based indirect light probes, SH shader lighting, automated cubemap reflections. Texture and mesh data import/conditioning pipelines, serialisation, reflection, network communication. Skin rendering R&amp;D (SSS, self-AO, detail normal maps, eye animation &amp; rendering, etc.) Realtime PIX, realtime editing of renderer C++ code, shader permutation build system, material editor."
+  },
+  {
+   "company": "Full Fat",
+   "project": "Advent Shadow - Lead Programmer",
+   "work": "Scheduling and team management. Use of internal tech I was also leading: fgs2. TDD and game design contributions, prototype gameplay for main character and 2 vehicles. Asset build pipeline for large teams, Lightwave-based level editor. Collision detection, all physics and animation (platforming, melee, weapons). Wall-running, edge traversal and all jump/grab mechanics evaluated every frame from the collision mesh."
+  },
+  {
+   "company": "Full Fat",
+   "project": "Black &amp; White - CTG liaison",
+   "work": "TDD and initial game design contributions. Support for all CTG libraries and tools, including the use of the Advent Shadow build system."
+  },
+  {
+   "company": "Full Fat",
+   "project": "Aliens Techdemo - Lead Programmer",
+   "work": "Normal map generation raytracer (high-to-low surface function transfer), portal visibility system. Multi-pass, per-pixel DX8 renderer with stencil shadows, complex shaders and multiple skinning models. Compile-time shader assembler, offline shader language compiler for piecewise construction of shaders."
+  },
+  {
+   "company": "Full Fat",
+   "project": "fgs2 Cross Platform Game Engine and Tools (PSP, PC, NDS)",
+   "work": "Architecture, team management and maintenance, extensive API documentation and wiki pages. Non-intrusive, C++ reflection API and IDL Compiler, object management and persistence systems. Memory manager, maths, templated base types, cross-platform COM, functor/binding and events libraries. Asset conversion pipelines (meshes &amp; images for PSP/DX8), Lightwave object/scene exporters and plugins. Scenegraph, skeletal animation, rigid body animation, DX8 renderer, collision/intersections and FSM libraries."
+  },
+  {
+   "company": "Dogfish Entertainment / Sony Computer Entertainment",
+   "project": "Dinosaur Zoo - PS2 Engine Programmer",
+   "work": "Maintenance and extension of existing 3D engine, bug fixing, optimisation support. DMA transfer libraries (using SPR to build VIF0, VIF1 and GIF streams), VU ASM routines for animation &amp; lighting. Memory mapping and mesh export tools, skeletal animation and blending system, post-processing API."
+  },
+  {
+   "company": "Full Fat",
+   "project": "Flintstones: Viva Rock Vegas - Lead Programmer (published by Conspiracy/Swing)",
+   "work": "Cross-platform (PC &amp; Dreamcast) game engine, guidance and mentoring of 3 programmers. 3D engine, DX7 renderer, Dreamcast renderer, visibility system, collision detection, car physics simulation. Lightwave object/scene loaders, UView texturing loaders, Win32 and Dreamcast sound engine, particle system. Implementation of all ingame weapons, special effects and game modes. Co-ordinated SEGA submission, solely fixed game bugs, rewrote key AI &amp; front-end code to fix terminal bugs."
+  },
+  {
+   "company": "Full Fat",
+   "project": "R&amp;D: General purpose Physics Engine - Programmer",
+   "work": "Multiple ODE solvers in rigid body simulation, physically based cloth and particle systems. Collision detection and response, LCP solver for multi-point contact resolution."
+  },
+  {
+   "company": "Aqua Pacific",
+   "project": "Army Men: Sarges Heroes - Programmer (published by 3DO)",
+   "work": "Compile-time, library based PS1 emulator with emulation of the built-in transformation and lighting pipeline. PSX MIPS R3000 ASM to Intel x86 converter (used mainly to convert the landscape renderer). Workflow allowed Aqua-Pacific to port games from PS1 in days and was used on further Army Men titles."
+  },
+  {
+   "company": "Aqua Pacific",
+   "project": "Tahiti, Cross Platform Game Language",
+   "work": "Design and compiler implementation for a language similar to Java, C++ and UnrealScript. Object-oriented, inheritance, object and state polymorphism, code state, language-native multi-threading. Virtual machine and C++/script interfacing technology, additional tools for pre-compiled script units."
+  },
+  {
+   "company": "Aqua Pacific",
+   "project": "Lucky Luke - Lead Port Programmer (published by Infogrames)",
+   "work": "Direct3D, 3Dfx and software renderers, MMX-optimised software sound mixer. Game programming, script programming and additional tools development. Extensive compatibility support over a wide array of video/audio cards and installed PC configurations."
+  },
+  {
+   "company": "Aqua Pacific",
+   "project": "V-Rally - Programmer (published by Infogrames)",
+   "work": "Script-driven front end and network chat lobby, bug fixing of graphics engine, sound engine and game code. Force feedback joystick and steering wheel support."
+  },
+  {
+   "company": "Self-Published Shareware",
+   "project": "Terminal Pacity - Creator, Programmer, Artist, Level Designer",
+   "work": "Platform game with 9 levels and level editor for players. Created in the evenings after high school."
+  }
+ ]
+}

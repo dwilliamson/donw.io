@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{- $pages := where .Pages "Params.hidden" "ne" true -}}
+<div class="issue-strip">
+  <span>{{ if eq .Kind "term" }}Tagged / {{ end }}{{ .Title }}</span>
+  <span>{{ len $pages }} {{ if eq (len $pages) 1 }}article{{ else }}articles{{ end }}</span>
+</div>
+<div class="mag-grid">
+  {{- range $pages }}{{ partial "card.html" . }}{{ end }}
+</div>
+<footer class="bottom"><a href="{{ "/" | relURL }}">&larr; All articles</a></footer>
+{{ end }}

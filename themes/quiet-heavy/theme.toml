@@ -1,0 +1,8 @@
+name = "Quiet Heavy"
+license = "MIT"
+description = "donw.io magazine-style theme: blue paper, cyan accent, heavy labels. Ported from the 2026 'Quiet heavy' mockups."
+min_version = "0.146.0"
+
+[author]
+  name = "Don Williamson"
+  homepage = "https://donw.io"
