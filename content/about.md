@@ -2,7 +2,6 @@
 title = "About"
 layout = "about"
 role = "Real-time Game Technology, Pipeline and Gameplay Lead"
-footnote = "Career details from the December 2024 CV; patent, award and publication added from published records."
 summary = "Don Williamson: real-time rendering, GPU drivers, engine architecture and performance engineering, from low-level platform code to leading engine teams and shipping games."
 # Rendered at /about/ but kept out of the RSS feed and post listings
 [build]
