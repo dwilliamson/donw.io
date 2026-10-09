@@ -3,3 +3,4 @@ package-lock.json
 .build
 .hugo_build.lock
 resources/_gen
+public
