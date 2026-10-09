@@ -450,7 +450,7 @@ img, svg, video { max-width: 100%; height: auto; }
 }
 
 /* Bottom navigation ------------------------------------------------------ */
-.bottom {
+.bottom-nav {
   margin: 50px 0 0;
   border-top: 1px solid #90b2ce;
   padding-top: 20px;
@@ -460,8 +460,8 @@ img, svg, video { max-width: 100%; height: auto; }
   font-size: 12px;
   font-weight: 800;
 }
-.bottom a { color: #e8ffff; text-decoration: none; }
-.bottom a:hover { color: var(--accent); }
+.bottom-nav a { color: #e8ffff; text-decoration: none; }
+.bottom-nav a:hover { color: var(--accent); }
 
 /* Comments (GitHub issues, rendered client-side) -------------------------- */
 .comments { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 18px; }
