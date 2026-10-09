@@ -201,7 +201,7 @@ void main(void)
 
 We will be implementing `GetTriangleIndex` with a configurable sphere subdivision count.
 
-##### Subdividing the Sphere
+## Subdividing the Sphere
 
 Each triangle on the sphere should be as close to equal area as possible, with minimal angular distortion for a balanced distribution. A good approximation is to start with an [Octahedron](http://en.wikipedia.org/wiki/Octahedron) and subdivide its edges, creating 4 new triangles for each triangle, until the required density is met.
 
@@ -420,7 +420,7 @@ scene.SetCameraPosition(0, 0, 7);
 <br/>
 Notable is that methods 1 and 3 result in the same subdivision, however it's the second that we'll be using. It suffers from slight contraction at the poles but is an acceptable trade-off as it allows the technique to work without any non-uniform direction remapping.
 
-##### Initial Mapping Method
+## Initial Mapping Method
 
 Assuming a point floating above the unit sphere, the basic method is:
 

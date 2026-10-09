@@ -177,7 +177,7 @@ void main(void)
 
 The code is conceptually simple but is a mess of maths and constants screaming out to be simplified. This could be *much* faster so let's kick a can down the road of simplification and see if it hits anything.
 
-##### Initial Reduction
+## Initial Reduction
 
 Take the original point projection onto the plane:
 
@@ -319,7 +319,7 @@ Constants.y = (1 << depth) / 1.5;
 
 This is looking great! But we're not done yet...
 
-##### Constraining to an Octant
+## Constraining to an Octant
 
 Something feels redundant here: the octant that a point projects to is used twice in the calculation; first to determine and octant index offset and then to project onto the correct face. Conceptually the projection for all faces can be treated as a projection onto one face only, using the octant index to offset and make unique. Let's try it!
 
@@ -349,7 +349,7 @@ uv.y = uv.y * Constants.y;
 
 There's a couple of very interesting geometric operations in here that are worth investigating in more detail.
 
-##### Visualising the Planes
+## Visualising the Planes
 
 The last two dot products look like plane/distance equations, except the plane normals aren't unit length. They can be normalised by pushing the the required scale factor into the CPU constants. The length of the first normal is `sqrt(2)` and the second is `sqrt(1.5)`, so:
 
@@ -405,7 +405,7 @@ These two planes are clearly orthogonal and have a line of intersection that pas
 
 The scale constants also make sense: both distances are initially normalised by the meridian length ($$\frac{2}{\sqrt{2}}$$)/face height ($$\sqrt{1.5}$$) and then multiplied by the the number of rows/columns to get a 2D index.
 
-##### Changing the Frame of Reference
+## Changing the Frame of Reference
 
 It's important to note that this is an orthogonal projection and that as long as the planes stay orthogonal, you can rotate them and re-run the projection with adjusted constants to get a unique 2D position. Index reconstruction will be difficult, however, as the planes will no longer be aligned with the rows and columns...
 

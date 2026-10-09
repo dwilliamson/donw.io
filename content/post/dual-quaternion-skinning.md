@@ -15,7 +15,7 @@ For some reason I like quaternions. I fell in love with complex numbers back in 
 I'm no mathematician so hopefully this information in this post should be pretty accessible.
 
 
-##### Dual Quaternion Skinning
+## Dual Quaternion Skinning
 
 
 I spent a couple of hours last week converting my skinning pipeline to use dual quaternions. My animation pipeline works with quaternions; the source animation data, skeleton pose and inverse base pose are quaternion-based. Right at the very end, the composited result is converted to matrix and sent to the GPU. In effect, I'm doing this:
@@ -64,7 +64,7 @@ The basic method is this:
 * Transform the vertex position and normal by this dual quaternion.
 
 
-##### Quaternion/Vector Multiplication
+## Quaternion/Vector Multiplication
 
 
 To cut a long story short, the reason none of this was working for me was that I was looking at Cg code, as opposed to HLSL code. Having never really used Cg, it never occurred to me that the order of cross product parameters should be swapped to account for handedness. Cross products are used to define the quaternion multiplication:
@@ -106,7 +106,7 @@ Here, $$*$$ is the quaternion multiplication, $$'$$ is the quaternion conjugate 
 If you work with Cg, make sure you have your cross products round the other way to my shader examples below!
 
 
-##### Converting to Dual Quaternion
+## Converting to Dual Quaternion
 
 
 I'd suggest reading the second paper linked above to get a good introduction to what dual quaternions are and what the various components mean. For our means here it's enough to say that dual quaternions are just a pair of quaternions - the "real" quaternion and the "dual" quaternion:
@@ -129,7 +129,7 @@ transform.d = qScale(qMultiplyPure(q, p), 0.5f);
 Much nicer! `MultiplyPure` is a simple function that does a special case multiply where `p.w` is zero.
 
 
-##### Blending Dual Quaternions
+## Blending Dual Quaternions
 
 
 Now we can move over to the HLSL side. This is my transform loading code:
@@ -181,7 +181,7 @@ return result / norm;
 Simples! In the original paper, Kavan goes into great detail on why this works so well over previous solutions and why a SLERP isn't the ideal solution. Well worth a read.
 
 
-##### Antipodality or, Quaternion Double-Cover
+## Antipodality or, Quaternion Double-Cover
 
 
 Take a look at one of the classic release bugs of this generation:
@@ -242,7 +242,7 @@ float2x4 BlendBoneTransforms(uint4 bone_indices, float4 bone_weights)
 There are cases which can still fail these checks but they are very rare for the general use-case of skinning - I can't imagine this working well for severe joint twists, for example (beyond the range of human constraints, that is).
 
 
-##### Transforming the Vertex with Dual Quaternions
+## Transforming the Vertex with Dual Quaternions
 
 
 Once you have the blended result you need to convert it back into quaternion/vector form and transform your vertex. There are two ways of achieving this:
@@ -311,7 +311,7 @@ float3 normal = QuatRotateVector(skin_transform[0], input.normal);
 ~~~
 
 
-##### Optimising the Vertex Transformation
+## Optimising the Vertex Transformation
 
 
 There's a bit of redundancy in the transformation code above; results being thrown away and inputs being used when they could be discarded. There are also some identities we can apply to the rotation equation that can simplify it. As it stands, reconstruction of the translation is good enough.
@@ -346,7 +346,7 @@ float3 QuatRotateVector(float4 Qr, float3 v)
 Realistically, the shader compiler should be able to handle all that for you. However, it gives us a good starting point to take this further.
 
 
-##### We can do better than that
+## We can do better than that
 
 
 Let's try to explode the transformation and bring it back to something far simpler. I'll work through the steps I took in simplifying this explicitly - it serves as a nice record for me and will hopefully help if you're trying to understand where the final result came from (I was always losing signs during my school days - I'm no better 15 years on!)

@@ -22,7 +22,7 @@ Subsequent posts will provide in-depth case studies of methods I've developed in
 * Finally I'll cover my latest development, [clReflect](https://github.com/Celtoys/clReflect), that uses the [clang C++ frontend](http://clang.llvm.org/) to build a reflection database. This to me is as close to ideal as I'm going to get for C++ on Windows, however it can be taken to its logical conclusion on other platforms such as MacOS or Linux where the LLVM backend is more stable. Please checkout its webpage because I'd really love some help developing it further!
 
 
-#### What is Reflection?
+## What is Reflection?
 
 
 A reflection API is a very basic, powerful tool that every game studio should have at their disposal. It normally contains some or all of the following features:
@@ -75,7 +75,7 @@ Generating a reflection database can be done in any number of different ways wit
 There are many tradeoffs with each technique and covering each is beyond the scope of these posts. However, the use-cases should be broad enough to show how varied implementations can be.
 
 
-#### Basic C++ Reflection API
+## Basic C++ Reflection API
 
 To introduce the above concepts we'll need a quick API we can talk about:
 
@@ -127,7 +127,7 @@ struct Namespace : public Primitive
 The base type for any entry in the reflection database is a **Primitive** and will be used below to describe any such entry.
 
 
-#### Serialisation
+## Serialisation
 
 
 The cross-over between serialisation and reflection APIs is quite large and subtle. When you have game objects that you want to load and save from disk, a natural response is to develop a dedicated serialisation API that reads and writes data from within your game types. Reflection can be considered a generalisation of such a serialisation API by presenting a runtime description of all your types and their memory layout. This allows you to write serialisation code separate from your types that can be adapted to suit multiple file formats.
@@ -216,7 +216,7 @@ void SaveBuiltin(char* data, Type* type)
 Whether your file format is text XML or binary, the algorithm is the same. The difference is in how you write your known built-in types and how you annotate your output data along the way (e.g. text tags for XML). A nice side-effect of writing your serialisation this way is that for a given file format, your serialisation code is written in one place and can handle any object that can be described by your reflection API - you just have different files for each format implementation.
 
 
-#### Containers
+## Containers
 
 
 Game objects are more complicated than those specified above and will have containers. This is an umbrella term for any of these:
@@ -337,7 +337,7 @@ void SaveContainer(char* data, Type* type)
 Like the serialisation code that we started with, this algorithm is independent of file format and only differs in how the data is finally written. This also requires you to write only one container save per file format, cleanly solving the implementation explosion.
 
 
-#### Pointers and the Object Database
+## Pointers and the Object Database
 
 
 Serialising pointers can be a tricky subject and any grizzled console programmer will tell you that a good way to handle the problem is to not serialise them at all! If you can get away with using indices and handles you may find them more comfortable than pointers. With a reflection API and object database, however, serialising pointers is remarkably easy. Not only that, it opens up a whole host of possibilities for future use.
@@ -385,7 +385,7 @@ Several solutions I've used in the past are:
 * The package being loaded contains a list of packages it depends upon that need to be loaded first.
 
 
-#### Custom loading functions
+## Custom loading functions
 
 
 Game objects can be even more complicated than this - sometimes you have fields which can't directly be serialised to disk. A good example of this is a D3D vertex buffer, which is represented as a D3D resource interface pointer. Other times there are types which may not be reflection-registered due to their complexity that you still want to save - `std::string` is a nice example of this.
@@ -454,7 +454,7 @@ void SaveObject(char* data, Type* type)
 It's worth mentioning that another means of achieving this is to have a single Load/Save function per object that handles the serialisation of all fields that are too complicated to reflect in one place. Unreal Engine (UE) is a good example of this and it's one of the main reasons I prefer the above solution. There are no marked boundaries between serialised fields so it's very easy to damage an entire object by messing up one field - you can't temporarily skip it and keep everybody working while you solve the problem at hand. It gets more unwieldy when you get into versioning, which is covered below.
 
 
-#### Versioned file formats
+## Versioned file formats
 
 
 So far we haven't taken a look at any loading code. Some pseudo-code for loading anything saved with the features we've covered above could look like this:
@@ -593,7 +593,7 @@ When you have the ability to associate custom load/save functions per type or pe
 Both methods can suffer from lack of old version pruning. When we started Splinter Cell: Conviction, there was still loading code for the mesh format in the original Splinter Cell. Nobody knew whether this worked as it hadn't been tested in years. Updating the code was fraught with problems and a reboot was required.
 
 
-#### Enumerations
+## Enumerations
 
 
 Enumerations can quite easily be serialised as integers but this is quite brittle. If a programmer changes the order of enumerations, changes their value or adds/removes any, all existing data that uses that enum type will likely be invalidated. I have worked on projects that would require rebuilding the entire asset database if you were ever bold enough to try such a move!
@@ -627,7 +627,7 @@ void LoadEnum(char* data, Type* type)
 You will also have to account for data that stores old enum values, typically handled by leaving the destination untouched and initialised at its default value.
 
 
-#### Performance: Baked serialisation functions & PODs
+## Performance: Baked serialisation functions & PODs
 
 
 This may all seem a little slow but the reality is you are likely to be I/O bound; even on hard-drives none of this code factors negatively in the performance.
@@ -671,7 +671,7 @@ void SaveObject(char* data, Type* type)
 Furthermore, if your reflection API deems that an object is of a POD type, you don't have to recurse into the children and can instead write a binary blob for the entire object (un-versioned, binary only).
 
 
-#### Field offsets and inheritance
+## Field offsets and inheritance
 
 
 The basic implementation of a `Class` type will store only the fields that were declared within the class. Field layout is ABI-specific and you will need a database per compiler/platform when using field offsets. Access to fields of its base class requires following the base class pointer in `Class`:
@@ -764,7 +764,7 @@ In later posts I'll explain how `offsetof` works and how you can work-around its
 It's worth reading [Memory Layout for Multiple and Virtual Inheritance](http://www.phpcompiler.org/articles/virtualinheritance.html) to get more background information on this problem.
 
 
-#### Attributes
+## Attributes
 
 
 Attributes are a means of annotating your primitives, adding extra data that can be used to control how your program performs at runtime. [C++11 attributes](http://en.cppreference.com/w/cpp/language/attributes) are not what I'm referring to here as they don't allow you to define your own attributes/values. [C# attributes](http://msdn.microsoft.com/en-us/library/aa287992.aspx) are closer but a little too powerful/complicated.
@@ -779,7 +779,7 @@ A simpler attribute system would allow:
 Later posts will describe ways in which you can annotate primitives and retrieve them at runtime. There are, as you would guess, many tradeoffs with each approach.
 
 
-#### Network Serialisation and Visualisation of Game State
+## Network Serialisation and Visualisation of Game State
 
 
 It's probably obvious by now how this can be achieved: use serialisation to a byte buffer that is optionally compressed and send that to your endpoint - most likely binary and versionable. With the addition of an attribute that describes network transient fields, this allows you to make some very powerful editing tools.
@@ -804,7 +804,7 @@ This is more than likely not good enough for communicating real-time network upd
 You can use a reflection API to describe your packet structures and binary serialise them or generate C++ code from the offline representation. If your packet structures end up being PODs then you can write code which performs a memcpy, exchanging any pointers for the unique hash of the object pointed to. However you choose to do it, the basic description of types and their layout that a reflection API can provide you with can give you a good head start.
 
 
-#### Walking the Object Graph and the UI
+## Walking the Object Graph and the UI
 
 
 With the tools developed above you can visit all data members within an object and perform arbitrary operations, such as printing their value to a console, displaying them in a widget in-game or recording them using some form of programmable logging system.
@@ -823,7 +823,7 @@ On systems where the GPU can only use physical addressing to reference data, run
 Generalising the issue, you can also do controlled [Garbage Collection](http://www.cs.kent.ac.uk/people/staff/rej/gc.html) by following the pointer graph and highlighting orphaned objects. UE achieves the [same goal](http://wiki.beyondunreal.com/Legacy:Garbage_Collection) by serialising all objects, checking for references in a mark and sweep operation.
 
 
-#### Calling Functions, Script Binding and RPC
+## Calling Functions, Script Binding and RPC
 
 
 You can build a reflection API for your game without needing to worry about adding function call support. By this I mean the ability to do something similar to the following:
@@ -937,7 +937,7 @@ I'll be discussing techniques I've used to bind to Lua, C#, Python and my own cu
 The final piece of the puzzle, RPC, should now be evident. All you need to do is serialise the parameter stack to a byte buffer and send that over the network. Any return values are serialised and returned. The details of how you wait/poll/interrupt on results are all you need to worry about.
 
 
-#### Live C++ code editing
+## Live C++ code editing
 
 
 Edit-and-continue is OK when it works, but what if you had the ability to edit large sections of your C++ code without having to shutdown the game, reload the compiled executable, load your levels, navigate to your testing location and resume what you were doing? What if you could come to work, load up the game and sit there all day **in the game**, coding away until the day ended. Iteration is essential for creating great games and most studios will already have dynamic reloading of ingame assets such as scripts, textures, meshes, sounds or even entire level layouts. Some may even have a live connection between their editor and the game running on the console. C++ programmers are missing the boat!
@@ -979,7 +979,7 @@ The key to this is that you're serialising everything that changes and you have 
 I can't stress enough how good this setup felt and how strongly I feel that every game should have it. This setup was literally serialising everything in a level within a few seconds (models, textures, data structures, etc.) without breaking a sweat.
 
 
-#### Memory Mapping
+## Memory Mapping
 
 
 Memory mapping is an old technique that in its most basic form involves loading a file from whatever storage medium you are using with one single read, not touching the result: it's usable as it is. It naturally evolved from the ROM programming model where both your code and data is defined in your code files, making limited use of slow-access RAM. There are notable cases of old Playstation games, for example, serialising the entire contents of RAM to a memory card for save games!
@@ -1029,7 +1029,7 @@ for (ptr in type->pointers)
 ~~~
 
 
-#### Conclusion
+## Conclusion
 
 
 I hope nothing in the post above implies that specific techniques are the only options available to you. I've spent many years researching and implementing alternatives to the above and these are a sampling of the techniques I feel most comfortable with.
@@ -1037,7 +1037,7 @@ I hope nothing in the post above implies that specific techniques are the only o
 To give you an sampling of how diverse the implementations can be, I've collected some articles/implementations you may find interesting.
 
 
-###### Implementations
+### Implementations
 
 
 * [Helium Reflection](https://github.com/HeliumProject/Reflect) - Initially part of the Insomniac Games Nocturnal initiative. It's an intrusive, registration-based reflection API.
@@ -1052,7 +1052,7 @@ To give you an sampling of how diverse the implementations can be, I've collecte
 * [CAMP](https://github.com/tegesoft/camp) - Template-based, manual registration with a minimal DSL-in-C++ approach.
 
 
-###### Articles
+### Articles
 
 
 * [Adventures in Data Compilation](http://www.slideshare.net/naughty_dog/adventures-in-data-compilation) - A Scheme DDL is used to generate C++ header files and runtime data files for Naughty Dog's games.
@@ -1062,7 +1062,7 @@ To give you an sampling of how diverse the implementations can be, I've collecte
 * [Behind the Mirror - Adding Reflection to C++](http://www.gamasutra.com/view/feature/6379/sponsored_feature_behind_the_.php) - Discussion of the Nocturnal reflection API.
 
 
-###### Blog posts
+### Blog posts
 
 
 * [Static reflection in C++ using minimal repetition](http://www.enchantedage.com/cpp-reflection) - Tries to reduce the inherent instability in registration-based reflection systems by embedding registration with declaration.

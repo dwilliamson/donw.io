@@ -21,7 +21,7 @@ This post will cover just the reflection API developed to replace Unreal's objec
 An example of this system is [Reflectabit](https://bitbucket.org/dwilliamson/reflectabit/overview), written a few years ago in my spare time. It's unfinished but contains enough to serve as a tutorial of sorts. This post is from memory as I don't have the code to hand anymore.
 
 
-##### The Type ID
+## The Type ID
 
 
 The first task in any reflection API is defining what a type ID is: how can you reference types in code? For SC5 we needed a type ID that:
@@ -155,7 +155,7 @@ This is MSVC-specific but the output is:
 An important realisation is that this string is unique if your type name is unique so you don't really need to change it. If that bothers you, however, you can do a quick parse of the string and cache it locally in a static char buffer, or similar.
 
 
-##### Types in Memory
+## Types in Memory
 
 
 The next step is in defining how types are represented in memory, their dynamic retrieval and how they can be used to create objects of that type. This involved a few structures:
@@ -282,7 +282,7 @@ TypeDB::TypeDB()
 ~~~
 
 
-##### Fields
+## Fields
 
 
 Each type contains an array of fields that describe it - called a `PropertyInfo` in SC5. We needed the field descriptions to be able to serialise and inspect any object, requiring the following structure:
@@ -419,7 +419,7 @@ struct Type
 ~~~
 
 
-##### Inheritance
+## Inheritance
 
 
 All registered types could only have one base class and fields declared within that type only existed in the fields array of that type (i.e. the fields within an inheritance hierarchy weren't merged). Registering a base class was done with another method in `Type`:
@@ -441,7 +441,7 @@ TypeDB db;
 db.CreateType<SomeType>().Base<ItsBaseType>();
 ~~~
 
-##### Enumerations
+## Enumerations
 
 
 Similar to what was described in part 1 of this series, enumeration constants were simply a name/value pair:
@@ -496,7 +496,7 @@ db.CreateType<TestEnumType>().EnumConstants(enum_consts);
 Again, this relies upon manual registration of any enumeration constants you have and can be error-prone if you forget to add a constant or incorrectly name it. I can't recall this causing us any issues but the potential for making mistakes was there. We were careful and determined that going any further would not be a good investment of our time.
 
 
-##### Attributes
+## Attributes
 
 Attribute systems can get pretty complicated but we wanted something quick and simple that could be improved at a later date if necessary. We pretty much knew from the outset what attributes we would require so each field was extended to contain:
 
@@ -568,7 +568,7 @@ enum Flags
 As evident, you could only add new boolean attributes if there were flag bits left and adding attributes with more complexity required extending `Field`. Perfect for our use-case but not ideal for a more general system.
 
 
-##### Containers#
+## Containers#
 
 
 Our container support was very primitive, similar to the [container support in Reflectabit](https://bitbucket.org/dwilliamson/reflectabit/src/tip/inc/rflb/Container.h) but lacking its completeness. The basic premise was to use an interface pointer to an underlying container wrapper, like so:
@@ -620,7 +620,7 @@ struct Field
 There is more information on the technique in part 1 of this series. Again, we didn't use any STL code, opting for our own custom containers, so the above is just an example to highlight how it was achieved. For each field container type, the compiler will generate all of the necessary code to access/mutate the containers which are controlled through the container interface. It's not ideal in terms of generated code size but it's simple and it works well enough.
 
 
-##### Working with objects
+## Working with objects
 
 We had the luxury of not having to create a controlling object model as Unreal's package system was already doing a good enough job. As a result, all of our objects were anonymously contained by an equivalent `UObject` and we merely had a resource database that mapped object names to their instances:
 
@@ -734,7 +734,7 @@ int* x_ptr = (int*)x->GetPtr(mt);
 That covers the fundamentals, from which the rest of the code was built upon.
 
 
-##### Serialisation
+## Serialisation
 
 
 We only supported one form of a serialisation and that was a versionable, binary IFF variant. Serialisation was only ever applied to a memory buffer that grew as more data was added to it. The chunk header was similar to:
@@ -866,7 +866,7 @@ Pointers were serialised as the hash of the name of any object being pointed to.
 After adding support for stream writing containers of PODs as an optimisation, bitfields and automatic endianness swapping, the serialisation didn't change much and was a pretty straight-forward piece of code.
 
 
-##### The Network Server
+## The Network Server
 
 
 The engine had the ability to accept arbitrary TCP/IP connections while running on Windows or console, using Winsock. Again, the code was pretty minimal, just a bunch of socket, `bind`, `accept`, `send`, `recv` calls for dealing with anonymous chunks of data.
@@ -935,7 +935,7 @@ bool NetworkServer::ReceiveNextMessage()
 The network server could similarly send events and replication requests to remote machines if it needed to.
 
 
-##### C# Tools Development
+## C# Tools Development
 
 
 Regardless of your wrapper of choice, developing tools in C/C++ can be quite painful. Microsoft managed to hit a sweet spot with with C#, .NET and Forms development that was very easy to use and not interminably slow and bloated. However, it did require the use of 3rd party libraries to get some truly useful/fast user interfaces to replace stuff like the woeful grid control. We used it to good effect, developing a few tools in C# that would communicate directly with the running game on either Windows or the console, such as:
@@ -1067,7 +1067,7 @@ And finally, on Windows, the C# tools could create a blank canvas window, send i
 This method of tools development was really quite natural: you could iterate amazingly quickly on the C# tools code while the game was still running, edit your C# code, build (a couple of seconds), and have it running and connected another couple of seconds later without any expensive level/data reloads!
 
 
-##### Conclusion
+## Conclusion
 
 
 The methods contained within are among those that you should keep in your bag of tricks and bring out when you need good, scalable solutions quickly. If you're into the new-fangled idea of developing your tools in a web browser, these techniques will get you most of the way there and even allow you to write native browser games without having to write plugins!

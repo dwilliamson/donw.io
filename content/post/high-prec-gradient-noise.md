@@ -15,7 +15,7 @@ A recently published article by Inigo Quilez on [Voronoi Edges](http://www.iquil
 The GPGPU crowd have used similar techniques for a while, dubbed [Mixed Precision Methods](http://www.mpi-inf.mpg.de/~strzodka/projects/double/) and the first reference I can find to using relative values for "Infinite noise" is in Pixar's paper on [Wavelet Noise](http://graphics.pixar.com/library/WaveletNoise/paper.pdf).
 
 
-##### Perlin's Gradient Noise
+## Perlin's Gradient Noise
 
 
 One of the simplest noise implementations involves taking "random" gradient vectors from points on a lattice nearest your sampling point and interpolating them. I say "random" because while the result effectively looks random, it's more a hashing process with no state:
@@ -108,7 +108,7 @@ In the majority of cases this all works well. There are many variants, each tail
 I've not found Simplex noise to give any real gains in terms of visuals and performance. Either the branches become a problem or the increased ALU to avoid branches steps in. As I want 100x gains here, not minor "potential" gains, it's not been worth the complexity increase for me.
 
 
-##### Single Precision Motivation
+## Single Precision Motivation
 
 
 When you start applying the noise functions on a large scale, single-precision noise breaks down entirely. The easiest way to fix this is by changing all float values in the above source to double. Depending on your use case, this can be quite a sensible solution and it's very easy to find noise examples out there where people brush over the problem entirely and switch to doubles.
@@ -136,7 +136,7 @@ Branchless Simplex noise is worth a quick mention here:
 
 This demonstrates a couple of things: the lack of real double performance on GPUs and the greatly increased ALU under-performing table lookups vs. the gradient version.
 
-##### Making Single Precision Scale
+## Making Single Precision Scale
 
 The above noise function is already in a format ready for improvement. The first step is to accept doubles as parameters:
 
@@ -178,7 +178,7 @@ float dz0 = float(z - z0);
 The rest of the code does not need to touch a double value, ever; the distance to the far lattice indices has already been adjusted so that it's not in terms of the incoming position.
 
 
-##### A SIMD Implementation
+## A SIMD Implementation
 
 
 There are two ways to write a complete double SIMD implementation. The first is to use the [SSE2](http://softpixel.com/~cwright/programming/simd/sse2.php) instructions, storing 3x double values in two 128-bit registers. This is quite painful and the resulting code has significantly less through-put than its float equivalent. I didn't get a chance to correctly profile my implementation but initial investigations proved there was little benefit, especially for the large increase in complexity.
@@ -375,7 +375,7 @@ However, the shuffle overhead makes this slower on modern processors so it's onl
 The SIMD approach is valuable. If you have enough free cores, there's nothing stopping you using it at the same time as a GPU implementation. However, better gains in terms of productivity are more likely if you use something like the [Intel SPMD Program Compiler](http://ispc.github.com/). You can also do something like use OpenCL on the CPU but the availability of CPU drivers on the PC may make this very problematic.
 
 
-##### An OpenCL Implementation
+## An OpenCL Implementation
 
 
 Knowing the float/double trick above, an OpenCL implementation is more straight-forward, *provided you have your program setup for loading/running OpenCL kernels*. The same approach maps to CUDA or whatever favourite compute setup you have and you can even change and reload your noise functions on the fly (seeing the surface of a planet update in real-time as you edit its noise functions is quite funky):
@@ -484,7 +484,7 @@ There is a crazy amount of work you can do to make this even faster, a couple of
 It's already pretty fast but the most important additions I'd suggest are to use multiple noise functions: experiment with value noise, reduce the problem from 3D to 2D, anything. Getting great performance requires domain-specific knowledge of the patterns you're trying to emulate and an appreciation for how much you can cheat.
 
 
-##### Memorising _MM_SHUFFLE parameters
+## Memorising _MM_SHUFFLE parameters
 
 
 The SSE code above contains a few calls to some cute little templates that replace use of the `_MM_SHUFFLE` macro. It's a particularly nasty macro to remember, especially when multiple calls use it differently. Here's the templates that help make life a little easier:

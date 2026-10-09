@@ -11,7 +11,7 @@ I used to love [Sublime Text 2](http://www.sublimetext.com/2) (UPDATE: I'm now a
 
 [This](https://blogs.msdn.microsoft.com/zainnab/2012/02/28/visual-studio-achievements/). This is nonsense. I can't say any more on the issue because I despair just thinking about it.
 
-##### My Setup
+### My Setup
 
 Depsite all that, the Visual Studio debugger is still pretty damned good and very hard to beat. [WinDbg](http://msdn.microsoft.com/en-us/windows/hardware/gg463009) is much more powerful and, at times, more stable, but its interface and learning curve is a little too obtuse for me. I use it mainly as a crash dump inspection tool for post-mortem debugging.
 
@@ -26,7 +26,7 @@ So I have a typical client/server setup:
 
 The client is a thin client with no real logic or state attached to it. It is directly responsible for launching the server executable and, as such, I needed a means of attaching to the server as soon as it's launched.
 
-#### A Macro for Attaching to any Process
+## A Macro for Attaching to any Process
 
 The simplest of solutions is to select `Debug|Attach to Process...` in Visual Studio, find your process and click `Attach`:
 
@@ -88,7 +88,7 @@ End Sub
 
 Double-clicking on this through the macro explorer will quickly locate the game (or give up if it's not there) and put you in the debugger.
 
-#### What about Game Startup?
+## What about Game Startup?
 
 After launching the game, it takes a few seconds to focus Visual Studio and double-click on the macro. By this point, all your game initialisation code has happened which probably skips some of the most important code you've written.
 
@@ -131,7 +131,7 @@ int WINAPI CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR 
 
 This nicely syncs everything up so that I don't miss any breakpoints in my initialisation code.
 
-#### A Slice of COM Automation to Complete the Puzzle
+## A Slice of COM Automation to Complete the Puzzle
 
 I worked like this for a few months. With the debugger, my iteration was:
 
@@ -226,7 +226,7 @@ Now I just keep Visual Studio running in the background and my `Wait for Debugge
 
 Brilliant!
 
-#### A Little Easier
+## A Little Easier
 
 Of course after writing all this, it soon became obvious that there were better ways. Here's the C# equivalent:
 

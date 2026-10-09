@@ -18,7 +18,7 @@ on people loading the site (although you really should be using the likes of [Pr
 
 This post is Hugo-specific but the very little code required can be adapted to any website.
 
-##### What's Wrong with Disqus?
+## What's Wrong with Disqus?
 
 This is a typical request log with Disqus *enabled*:
 
@@ -80,7 +80,7 @@ what their purposes are for tracking your movements.
 
 Anyway. Delete it. I'm sorry for poisoning this site with these networks. Foward to better things...
 
-##### Using Github for Comments
+## Using Github for Comments
 
 I was discussing removing Disqus with others and [@HarryDenholm](https://twitter.com/HarryDenholm)
 mentioned that a friend managed to get comments on their Github-hosted static blog using Pull Requests. I thought this was pretty genius and wanted to figure out if I could do something
@@ -177,7 +177,7 @@ This can then be invoked from your blog post html:
 The variables it references need to be added to the header of your html page. In this case it's
 the single variable `ghcommentid` which is set to the number of the Issue used for comments.
 
-##### Summary
+## Summary
 
 There's nothing more beyond that. Technically, you could actually write your blog posts as Github
 Issues themselves and forgo the need for a blog engine. But that seems too much like using a system

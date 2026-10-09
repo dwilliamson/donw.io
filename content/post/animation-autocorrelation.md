@@ -37,7 +37,7 @@ You can notice the three-and-a-bit steps the skeleton takes, the slow raising of
 Statistics aren't my strong point so I would really appreciate any corrections to this post!
 
 
-##### Cross Correlation
+## Cross Correlation
 
 Given two discrete real data sets:
 
@@ -106,7 +106,7 @@ This is called [Autocorrelation](http://en.wikipedia.org/wiki/Autocorrelation) a
 \[R(x,y) = \frac{1}{n} \sum\limits_{i=1}^n x(i) * y(i)\]
 
 
-##### Application to Skeletal Animation
+## Application to Skeletal Animation
 
 
 The data set we have is the rotation values of each bone in an animation for each frame (I'm ignoring scale as you don't generally get that from BVH data and translations are present only on root bones). We want to perform autocorrelation for each frame of the animation with a frame offset version of itself.
@@ -196,7 +196,7 @@ leading to:
 Local minima/maxima are located at the zero crossings and local maxima can be detected where the derivative is decreasing.
 
 
-##### Searching for Start and End Frames
+## Searching for Start and End Frames
 
 
 Just as autocorrelation in audio can only measure tempo and not tell you where specific beats are, this technique will only tell you potential lengths of the animation. Autocorrelation is a function of the signal, not a frame, so we will need to search the animation for start/end frames that match each other as closely as possible.
@@ -279,7 +279,7 @@ There are a few things to note about the result:
 Beyond employing better loop detection methods, this is really the best we can do without modifying the original animation. Even if we tried to look for better techniques, the chances of a single mocap shoot giving a perfectly loopable animation are minimal.
 
 
-##### Cross-fading Around the Seam
+## Cross-fading Around the Seam
 
 
 The final simple part to this is to blend the last few frames in the animation so that they meet seamlessly with the frame at the start of the animation:
@@ -313,7 +313,7 @@ The final result is pretty cool!
 You can tweak the number of blend frames a little to get a smoother transition.
 
 
-##### Conclusion
+## Conclusion
 
 
 There is a whole bunch of stuff that you'll need to do to make this production-ready (loops within loops, signal filtering, artist pre/post input/modification, etc) but it this should be a good start.

@@ -38,7 +38,7 @@ Contents of this blog post:
 
 ---
 
-##### Motivation
+## Motivation
 
 While these types are largely well written within the scope of the problem they set out to solve, there is a lot of room for improvement if you're prepared to compromise. Specifically, these issues can be addressed:
 
@@ -65,7 +65,7 @@ To summarise; this article will build a much simpler, bindable std::function wit
 
 ---
 
-##### Wrapping Function Pointers
+## Wrapping Function Pointers
 
 First comes the class itself:
 
@@ -145,7 +145,7 @@ There is no actual need for a `std::forward` function as you can just use `stati
 
 ---
 
-##### The Virtual Abstraction
+## The Virtual Abstraction
 
 Right now this is a pretty pointless abstraction as there is no benefit to using `Function` over a simple function pointer. The next step would be to add support for functors and lambdas. There's no exceptional reason for me to support functors, it's more that their support falls out of the code required for lambas. The use cases are:
 
@@ -232,7 +232,7 @@ struct Function<Return(Arguments...)>
 
 ---
 
-##### Wrapping Class Functions 
+## Wrapping Class Functions 
 
 The abstraction as it stands can accept class methods as construction arguments but there are some problems:
 
@@ -305,7 +305,7 @@ The original `std::function` requires the use of `std::bind` with the object in 
 
 ---
 
-##### Storing Parameter References
+## Storing Parameter References
 
 The next challenge is to bind parameters to specific function calls, similar to what `std::bind` does. This requires parameters passed into a `Function` to be stored within the class. With variadic templates, it would be good if we could do this:
 
@@ -403,7 +403,7 @@ As mentioned in the title, this only stores references to the incoming parameter
 
 ---
 
-##### Storing Parameter Copies
+## Storing Parameter Copies
 
 To make the problem a little clearer, consider this test:
 

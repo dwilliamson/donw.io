@@ -13,7 +13,7 @@ Getting frustum points in world-space can be useful in a number of scenarios, su
 
 <!--more-->
 
-##### Reverse Projection
+## Reverse Projection
 
 If you have access to the world to clip-space matrix you can invert it and transform the clip-space frustum cube back into world-space:
 
@@ -47,7 +47,7 @@ for (int i = 0; i < 8; i++)
 
 This is an incredibly useful little snippet that can be used at any part of the pipeline without needing to know specifics of the projection.
 
-##### Plane Intersection
+## Plane Intersection
 
 If you have 6 planes which define the frustum in world-space, 3 planes at a time can be intersected to find each point in the frustum. In the general case, 3 intersecting planes either intersect at a point or a line. Given the 3 planes defined by their normal and distance from origin:
 
@@ -124,7 +124,7 @@ float3 IntersectPlanes(float4 P0, float4 P1, float4 P2)
 }
 ```
 <br>
-##### Near/Far Plane Interpolation
+## Near/Far Plane Interpolation
 
 This method is by far the fastest and tailored to a perspective projection. If you have access to the field of view and aspect ratio early in the pipeline, it's also the most accurate. Beyond that, all you need is the camera's world rotation:
 
