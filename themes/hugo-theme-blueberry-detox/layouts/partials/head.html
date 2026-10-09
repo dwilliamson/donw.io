@@ -2,7 +2,7 @@
         {{ partial "meta.html" . }}
         <title>{{ .Title }} &middot; {{ .Site.Title }} </title>
         <link rel="canonical" href="{{ .Site.BaseURL }}" />
-        <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ .RSSLink }}">
+        <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ with .OutputFormats.Get "rss" }}{{ .Permalink }}{{ end }}">
         <link rel="stylesheet" type='text/css' href="{{ .Site.BaseURL }}css/main.css"/>
         <link href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:300|Montserrat:700' rel='stylesheet' type='text/css'>
         <link href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" rel="stylesheet">
@@ -13,7 +13,7 @@
         <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/dygraph/1.1.1/dygraph-combined-dev.js"></script>
         <link rel="me" href="https://mastodon.social/@Donzanoid" />
 
-        {{ if .GetParam "hasMath"}}
+        {{ if .Param "hasMath"}}
           <link rel="stylesheet" href="/extern/katex/0.6.0/katex.min.css">
           <script src="/extern/katex/0.6.0/katex.min.js"></script>
           <script src="/extern/katex/0.6.0/auto-render.min.js"></script>

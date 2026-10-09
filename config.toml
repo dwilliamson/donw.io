@@ -1,5 +1,5 @@
 baseurl = "https://donw.io/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Gazoo.vrv"
 
 [taxonomies]
@@ -7,8 +7,24 @@ tag = "tags"
 
 [params]
  author = "Don Williamson"
- description = "Don Williamson, Consultant Game Technology Programmer/Director of Celtoys"
+ description = "Don Williamson, Game Technology and GPU Driver Programmer"
  twitter = "Donzanoid"
  github = "dwilliamson"
  github2 = "Celtoys"
  bitbucket = "dwilliamson"
+[markup]
+  [markup.goldmark.renderer]
+    # Posts contain raw HTML (<center>, <img>, <iframe>, ...)
+    unsafe = true
+  [markup.goldmark.extensions.passthrough]
+    # Leave $$...$$ untouched so KaTeX auto-render handles it client-side
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['\[', '\]']]
+      inline = [['$$', '$$']]
+  [markup.highlight]
+    # Syntax highlighting is done client-side by Prism; keep fences as plain <pre><code>
+    codeFences = false
+  [markup.goldmark.extensions.typographer]
+    # Keep straight quotes and dashes as written (matches the previous renderer)
+    disable = true

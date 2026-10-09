@@ -10,6 +10,6 @@
       $(".heading").fitText();
     </script>
 
-    {{ if .GetParam "hasMath"}}
+    {{ if .Param "hasMath"}}
         <script>renderMathInElement(document.body);</script>
     {{ end }}

@@ -1,1 +1,1 @@
-hugo server -t hugo-theme-blueberry-detox 
+call "%~dp0hugo.cmd" server -t hugo-theme-blueberry-detox -D --renderToMemory

@@ -1,0 +1,6 @@
+{{- /* Math passthrough: emit the same markup mmark used to, so KaTeX auto-render picks it up client-side */ -}}
+{{- if eq .Type "block" -}}
+<p><span class="math">\[{{ .Inner }}\]</span></p>
+{{- else -}}
+<span class="math">\({{ .Inner }}\)</span>
+{{- end -}}
