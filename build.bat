@@ -1,1 +1,1 @@
-call "%~dp0hugo.cmd"
+call "%~dp0hugo.cmd" --cleanDestinationDir
