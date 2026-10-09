@@ -65,6 +65,20 @@ Given that $$cos(\pi)=-1$$, $$sin(\pi)=0$$ and $$\theta=acos(p_0 \cdot p_1)$$, t
 
 \[cos(\pi - \theta) = -(p_0 \cdot p_1)\]
 
-Leaving the final substitution:
+Leaving the substitution:
 
 \[r = \sqrt{\frac{d^2}{2(p_0 \cdot p_1 + 1)}}\]
+
+Finally, $$d$$ is the distance between two points on the unit sphere so its square comes out of the same dot product:
+
+\[d^2 = |p_0 - p_1|^2 = p_0 \cdot p_0 - 2(p_0 \cdot p_1) + p_1 \cdot p_1 = 2 - 2(p_0 \cdot p_1)\]
+
+Substitute that and the 2s cancel, leaving the radius as a function of the dot product:
+
+\[r = \sqrt{\frac{1 - p_0 \cdot p_1}{1 + p_0 \cdot p_1}}\]
+
+That takes it from two transcendentals to one.
+
+This is the half-angle identity for the tangent so it's just $$r = tan(\theta / 2)$$, which you can also read straight off the geometry: the point where the two planes meet sits on the bisector between the centres and the tangent length from there is $$tan(\theta / 2)$$.
+
+It's nice to know but not the way to compute it. Getting there means an $$acos$$ to find $$\theta$$ and then a $$tan$$, both far more expensive than a square root.
