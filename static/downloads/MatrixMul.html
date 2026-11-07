@@ -1,0 +1,385 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+<HEAD>
+	<META HTTP-EQUIV="CONTENT-TYPE" CONTENT="text/html; charset=windows-1252">
+	<TITLE></TITLE>
+	<META NAME="GENERATOR" CONTENT="OpenOffice.org 2.0  (Win32)">
+	<META NAME="AUTHOR" CONTENT="Don Williamson">
+	<META NAME="CREATED" CONTENT="20060125;11201400">
+	<META NAME="CHANGEDBY" CONTENT="Don Williamson">
+	<META NAME="CHANGED" CONTENT="20060130;11423868">
+	<STYLE>
+	<!--
+		@page { size: 21cm 29.7cm; margin: 2cm }
+		P { margin-top: 0.2cm; margin-bottom: 0.2cm; text-align: justify; page-break-before: auto; page-break-after: auto }
+		P.western { font-family: "Trebuchet MS", sans-serif }
+		PRE.codeblock { margin-left: 1cm; margin-right: 1cm; background: transparent; border: 1px solid #000000; padding: 0.25cm; page-break-before: auto }
+	-->
+	</STYLE>
+</HEAD>
+<BODY LANG="en-GB" DIR="LTR">
+<DIV ID="DocFrame" DIR="LTR" STYLE="position: absolute; top: 0cm; left: 1cm; width: 17cm; height: 0.5cm; border: none; padding: 0cm; background: #ffffff">
+	<P ALIGN=LEFT STYLE="margin-top: 0.42cm; margin-bottom: 0.21cm; page-break-before: auto; page-break-after: avoid">
+	<FONT FACE="Arial, sans-serif"><FONT SIZE=4>Generative Programming
+	and Matrix Multiplication</FONT></FONT></P>
+	<P CLASS="western"><I>Don Williamson, Jan 2006, </I><A HREF="mailto:don@donw.co.uk"><I>don@donw.co.uk</I></A></P>
+	<P CLASS="western"><BR><BR>
+	</P>
+	<P CLASS="western">This covers the implementation of a generic
+	matrix multiplication function that can be extended to cover
+	matrix/vector multiplication using the same type. The compiler used
+	was VC8 and example code plus full assembly printouts are available
+	in the download.</P>
+	<P CLASS="western">The matrix class is defined as follows:</P>
+	<PRE CLASS="codeblock"><FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">int</FONT> ROWS, <FONT COLOR="#0000ff">int</FONT> COLUMNS&gt;
+<FONT COLOR="#0000ff">struct</FONT> Matrix
+{
+	<FONT COLOR="#008000">// Anonymous union providing two means of access</FONT>
+	<FONT COLOR="#0000ff">union</FONT>
+	{
+		<FONT COLOR="#0000ff">float</FONT> m[ROWS][COLUMNS];
+		<FONT COLOR="#0000ff">float</FONT> v[ROWS * COLUMNS];
+	};
+
+	<FONT COLOR="#008000">// Matrix accessors</FONT>
+	<FONT COLOR="#0000ff">float</FONT> operator () (<FONT COLOR="#0000ff">int</FONT> i, <FONT COLOR="#0000ff">int</FONT> j) <FONT COLOR="#0000ff">const</FONT> { <FONT COLOR="#0000ff">return</FONT> m[i][j]; }
+	<FONT COLOR="#0000ff">float</FONT>&amp; operator () (<FONT COLOR="#0000ff">int</FONT> i, <FONT COLOR="#0000ff">int</FONT> j) { <FONT COLOR="#0000ff">return</FONT> m[i][j]; }
+
+	<FONT COLOR="#008000">// Vector accessors</FONT>
+	<FONT COLOR="#0000ff">float</FONT> operator () (<FONT COLOR="#0000ff">int</FONT> i) <FONT COLOR="#0000ff">const</FONT> { <FONT COLOR="#0000ff">return</FONT> v[i]; }
+	<FONT COLOR="#0000ff">float</FONT>&amp; operator () (<FONT COLOR="#0000ff">int</FONT> i) { <FONT COLOR="#0000ff">return</FONT> v[i]; } <BR>};</PRE><P CLASS="western">
+	Matrices are stored row-major in memory and matrix/vector
+	multiplication is done as:</P>
+	<P CLASS="western" STYLE="margin-left: 0.95cm"><IMG SRC="MatrixMul_html_1fdb765b.gif" NAME="Object1" ALIGN=ABSMIDDLE HSPACE=8 WIDTH=107 HEIGHT=20></P>
+	<P CLASS="western">To allow the same multiplication function to work
+	for both matrix/matrix and matrix/vector operations, vectors are
+	stored as matrices with 3 rows and 1 column, as required by the
+	above multiplication. There are no storage or access penalties for
+	doing this. Our example is a 3x3 matrix and 3 element vector:</P>
+	<PRE CLASS="codeblock"><FONT COLOR="#0000ff">typedef</FONT> Matrix&lt;3, 3&gt; Matrix_33;
+<FONT COLOR="#0000ff">typedef</FONT> Matrix&lt;3, 1&gt; Vector_3;</PRE><P CLASS="western">
+	The matrix multiplication function is:</P>
+	<PRE CLASS="codeblock"><FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">int</FONT> M, <FONT COLOR="#0000ff">int</FONT> N, <FONT COLOR="#0000ff">int</FONT> P&gt;
+Matrix&lt;M, P&gt; Multiply(<FONT COLOR="#0000ff">const</FONT> Matrix&lt;M, N&gt;&amp; A, <FONT COLOR="#0000ff">const</FONT> Matrix&lt;N, P&gt;&amp; B)
+{
+	Matrix&lt;M, P&gt; result;
+
+	<FONT COLOR="#0000ff">for</FONT> (<FONT COLOR="#0000ff">int</FONT> i = 0; i &lt; M; i++)
+	{
+		<FONT COLOR="#008000">// If P=1 the compiler will optimise this loop out</FONT>
+		<FONT COLOR="#008000">// entirely for release builds</FONT>
+		<FONT COLOR="#0000ff">for</FONT> (<FONT COLOR="#0000ff">int</FONT> j = 0; j &lt; P; j++)
+		{
+			result(i, j) = 0;
+
+			<FONT COLOR="#008000">// Compiler unrolls this loop in release</FONT>
+			<FONT COLOR="#0000ff">for</FONT> (<FONT COLOR="#0000ff">int</FONT> k = 0; k &lt; N; k++)
+				result(i, j) += A(i, k) * B(k, j);
+		}
+	}
+
+	<FONT COLOR="#0000ff">return</FONT> result;<BR>}</PRE><P CLASS="western">
+	This function is capable of being used for matrix/matrix
+	multiplication and matrix/vector multiplication simultaneously. It
+	also ensures that two input matrices match the multiplication
+	dimension constraint that the number of columns in matrix A must be
+	equal to the number of rows in matrix B. Conveniently this lets you
+	annotate matrix/vector multiplication in code as it is on paper and
+	disallows the use of vector/vector multiplication, unless you
+	express the left vector as a row matrix.</P>
+	<P CLASS="western">Taking matrix/vector multiplication as our test
+	operation (less output code), the generated code is pretty optimal;
+	the 3 loops have been collapsed to only 1 inner loop:</P>
+	<PRE CLASS="codeblock">004011F0  push        ecx  
+004011F1  fldz             
+004011F3  xor         ecx,ecx 
+004011F5  add         edx,8 
+
+004011F8  fst         dword ptr [eax+ecx*4] 
+004011FB  add         ecx,1 
+004011FE  fld         dword ptr [edx-8] 
+00401201  add         edx,0Ch 
+00401204  cmp         ecx,3 
+00401207  fmul        dword ptr [esi] 
+00401209  fadd        dword ptr [eax+ecx*4-4] 
+0040120D  fstp        dword ptr [esp] 
+00401210  fld         dword ptr [esp] 
+00401213  fst         dword ptr [eax+ecx*4-4] 
+00401217  fld         dword ptr [edx-10h] 
+0040121A  fmul        dword ptr [esi+4] 
+0040121D  faddp       st(1),st 
+0040121F  fstp        dword ptr [esp] 
+00401222  fld         dword ptr [esp] 
+00401225  fst         dword ptr [eax+ecx*4-4] 
+00401229  fld         dword ptr [esi+8] 
+0040122C  fmul        dword ptr [edx-0Ch] 
+0040122F  faddp       st(1),st 
+00401231  fstp        dword ptr [eax+ecx*4-4] 
+00401235  jl          Multiply&lt;float,3,3,1&gt;+8 (4011F8h) 
+
+00401237  fstp        st(0) 
+00401239  pop         ecx  
+0040123A  ret</PRE><P CLASS="western">
+	The loops are restored in the debug version, allowing you to step
+	through each part of your code.</P>
+	<P CLASS="western">You can squeeze  more speed out of the inner loop
+	in release builds by turning to generative programming. Take the
+	following power function for example:</P>
+	<PRE CLASS="codeblock"><FONT COLOR="#008000">// Recursive power function evaluation</FONT>
+<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">int</FONT> V, <FONT COLOR="#0000ff">int</FONT> N&gt;
+<FONT COLOR="#0000ff">struct</FONT> Power
+{
+	<FONT COLOR="#0000ff">enum</FONT>
+	{
+		res = V * Power&lt;V, N &ndash; 1&gt;::res<BR>	};
+};
+
+<FONT COLOR="#008000">// Specialise for N=0 to set V^0=1 &ndash; this ends the compiler loop</FONT>
+<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">int</FONT> V&gt;
+<FONT COLOR="#0000ff">struct</FONT> Power&lt;V, 0&gt;
+{
+	<FONT COLOR="#0000ff">enum</FONT> { res = 1 };<BR>};
+
+<FONT COLOR="#0000ff">int</FONT> array[Power&lt;2, 5&gt;::res];</PRE><P CLASS="western">
+	The result is a constant, evaluated at compile-time and generates no
+	code. The example uses the result to declare and array of integers
+	with 32 entries to demonstrate this.</P>
+	<P CLASS="western"> Although the inner loop of the matrix
+	multiplication function is already being optimised away by the
+	compiler, it looks like something that can take advantage of the
+	above technique. There are two problems stopping it:</P>
+	<UL>
+		<LI><P CLASS="western">Variable reads are involved which prevents
+		the algorithm being fully compile-time.</P>
+		<LI><P CLASS="western">The algorithm involves floating point
+		arithmetic; floating point types cannot be used as template
+		parameters.</P>
+	</UL>
+	<P CLASS="western">However, it's worth seeing if we can get the
+	compiler to generate the following code using recursive function
+	calls, by inlining simple expressions:</P>
+	<PRE CLASS="codeblock">result(i, j) = A(i, 0) * B(0, j) +
+               A(i, 1) * B(1, j) +
+               A(i, 2) * B(2, j);</PRE><P CLASS="western">
+	The code to achieve this is:</P>
+	<PRE CLASS="codeblock"><FONT COLOR="#008000">// Inner loop dot-product </FONT>
+<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">int</FONT> k&gt;
+<FONT COLOR="#0000ff">struct</FONT> Dot
+{
+	<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">typename</FONT> MA, <FONT COLOR="#0000ff">typename</FONT> MB&gt;
+	<FONT COLOR="#0000ff">static</FONT> <FONT COLOR="#0000ff">float</FONT> Do(<FONT COLOR="#0000ff">const</FONT> MA&amp; A, <FONT COLOR="#0000ff">const</FONT> MB&amp; B, <FONT COLOR="#0000ff">int</FONT> i, <FONT COLOR="#0000ff">int</FONT> j)
+	{
+		<FONT COLOR="#008000">// From last entry to first, find product and add to</FONT>
+		<FONT COLOR="#008000">// previous</FONT>
+		<FONT COLOR="#0000ff">return</FONT> A(i, k &ndash; 1) * B(k &ndash; 1, j) +
+			Dot&lt;k &ndash; 1&gt;::Do(A, B, i, j);
+	}<BR>};
+
+<FONT COLOR="#008000">// Specialisation to terminate the loop</FONT>
+<FONT COLOR="#0000ff">template</FONT> &lt;&gt;
+<FONT COLOR="#0000ff">struct</FONT> Dot&lt;0&gt;
+{
+	<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">typename</FONT> MA, <FONT COLOR="#0000ff">typename</FONT> MB&gt;
+	<FONT COLOR="#0000ff">static</FONT> <FONT COLOR="#0000ff">float</FONT> Do(<FONT COLOR="#0000ff">const</FONT> MA&amp;, <FONT COLOR="#0000ff">const</FONT> MB&amp;, <FONT COLOR="#0000ff">int</FONT>, <FONT COLOR="#0000ff">int</FONT>)
+	{
+		<FONT COLOR="#008000">// No more entries to multiply</FONT>
+		<FONT COLOR="#0000ff">return</FONT> 0;
+	}
+};
+
+<FONT COLOR="#008000"><SPAN STYLE="background: transparent">// Same matrix multiplication function with the inner loop</SPAN></FONT>
+<FONT COLOR="#008000"><SPAN STYLE="background: transparent">// now gone</SPAN></FONT>
+<FONT COLOR="#000000"><SPAN STYLE="background: transparent"><FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">int</FONT> M, <FONT COLOR="#0000ff">int</FONT> N, <FONT COLOR="#0000ff">int</FONT> P&gt;</SPAN></FONT>
+Matrix&lt;M, P&gt; Multiply2(<FONT COLOR="#0000ff">const</FONT> Matrix&lt;M, N&gt;&amp; A, <FONT COLOR="#0000ff">const</FONT> Matrix&lt;N, P&gt;&amp; B)
+{
+	Matrix&lt;M , P&gt; result;
+
+	<FONT COLOR="#0000ff">for</FONT> (<FONT COLOR="#0000ff">int</FONT> i = 0; i &lt; M; i++)
+	{
+		<FONT COLOR="#0000ff">for</FONT> (<FONT COLOR="#0000ff">int</FONT> j = 0; j &lt; P; j++)
+			result(i, j) = Dot&lt;N&gt;::Do(A, B, i, j);
+	}
+
+	<FONT COLOR="#0000ff">return</FONT> result;<BR>}</PRE><P CLASS="western">
+	This generates more efficient code in release:</P>
+	<PRE CLASS="codeblock">004011F0  push        ecx  
+004011F1  fld         dword ptr [ecx] 
+004011F3  xor         edx,edx 
+004011F5  fld         dword ptr [ecx+4] 
+004011F8  fld         dword ptr [ecx+8] 
+004011FB  mov         ecx,dword ptr [esp+8] 
+004011FF  fldz             
+00401201  add         ecx,8 
+
+00401204  fld         dword ptr [ecx-8] 
+00401207  add         edx,1 
+0040120A  fmul        st,st(4) 
+0040120C  add         ecx,0Ch 
+0040120F  cmp         edx,3 
+00401212  fadd        st,st(1) 
+00401214  fstp        dword ptr [esp] 
+00401217  fld         dword ptr [esp] 
+0040121A  fld         dword ptr [ecx-10h] 
+0040121D  fmul        st,st(4) 
+0040121F  faddp       st(1),st 
+00401221  fstp        dword ptr [esp] 
+00401224  fld         dword ptr [esp] 
+00401227  fld         dword ptr [ecx-0Ch] 
+0040122A  fmul        st,st(3) 
+0040122C  faddp       st(1),st 
+0040122E  fstp        dword ptr [eax+edx*4-4] 
+00401232  jl          Multiply2&lt;float,3,3,1&gt;+14h (401204h) 
+
+00401234  fstp        st(3) 
+00401236  fstp        st(1) 
+00401238  fstp        st(0) 
+0040123A  fstp        st(0) 
+0040123C  pop         ecx  
+0040123D  ret</PRE><P CLASS="western">
+	The prologue and epilogue are larger but they're comparatively
+	unimportant. The inner loop is smaller, has less memory reads that
+	are less complex, and more arithmetic is being performed on the FPU
+	stack. It seems the for-loop and expression optimisation of the
+	compiler is too generic to compete with a specifically crafted
+	loop-unroller.</P>
+	<P CLASS="western">It's worth noting that the runtime version of
+	this recursive algorithm physically has to branch to check for zero
+	as the incoming counter value; this prevents it from being inlined
+	and makes the code inefficient (4 function calls to a function that
+	branches each time). This is implemented in the example code.</P>
+	<P CLASS="western">So all's fine, right? We're feeling brave and
+	thinking about attempting to unroll the entire loop. A look at the
+	generated code in the debug build should persuade you otherwise. No
+	functions are inlined, every function generated by the template
+	pre-processor is stored in code taking up valuable executable space,
+	even though there's very little difference between them. The code is
+	far slower than the debug version of the original multiplier and in
+	a project where such functions are created regularly it can easily
+	get out of hand.</P>
+	<P CLASS="western">This is perhaps no a problem on PC, but code like
+	this on consoles can add up to kill your ability to debug your game.
+	Good quality generated code for your release builds is important,
+	but more important is very good quality generated code for your
+	debug builds.</P>
+	<P CLASS="western">The conclusion seems to be that generative code
+	should only be used in release builds while the more generic
+	versions should be used in debug builds. But you have to ask
+	yourself, is the increased maintenance really worth it for such a
+	small gain? Especially considering any inner loops where SIMD-able
+	operations are being performed will already be marked for low level
+	assembler optimisation, making the program wide benefits from
+	optimisation pretty minimal.</P>
+	<P CLASS="western">I would put that answer at a no and defer to
+	using the original multiplication function, which the compiler does
+	a good job of optimising anyway. I would even go so far as saying
+	that generative programming should not be used for algorithm
+	optmisation as I have yet to see a convincing case of its benefits
+	of speed against maintenance and usability, in more than just a
+	release build.</P>
+	<P CLASS="western">The results are pretty good however, as an
+	example of what you can achieve with templates in C++. Taking it a
+	bit further we can get:</P>
+	<PRE CLASS="codeblock"><FONT COLOR="#008000">// Inner column loop generator</FONT>
+<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">int</FONT> N, <FONT COLOR="#0000ff">int</FONT> P, <FONT COLOR="#0000ff">int</FONT> j&gt;
+<FONT COLOR="#0000ff">struct</FONT> Inner
+{
+	<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">typename</FONT> MR, <FONT COLOR="#0000ff">typename</FONT> MA, <FONT COLOR="#0000ff">typename</FONT> MB&gt;
+	<FONT COLOR="#0000ff">static</FONT> <FONT COLOR="#0000ff">void</FONT> Do(MR&amp; result, <FONT COLOR="#0000ff">const</FONT> MA&amp; A, <FONT COLOR="#0000ff">const</FONT> MB&amp; B)
+	{
+		result(i, j &ndash; 1) = Dot&lt;N&gt;::Do(A, B, i, j &ndash; 1);
+		Inner&lt;N, P, j &ndash; 1&gt;::Do(result, A, B, i);
+	} <BR>};
+
+<FONT COLOR="#008000">// Termination for the inner column loop</FONT>
+<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">int</FONT> N, <FONT COLOR="#0000ff">int</FONT> P&gt;
+<FONT COLOR="#0000ff">struct</FONT> Inner&lt;N, P, 0&gt;
+{
+	<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">typename</FONT> MR, <FONT COLOR="#0000ff">typename</FONT> MA, <FONT COLOR="#0000ff">typename</FONT> MB&gt;
+	<FONT COLOR="#0000ff">static</FONT> <FONT COLOR="#0000ff">void</FONT> Do(MR&amp;, <FONT COLOR="#0000ff">const</FONT> MA&amp;, <FONT COLOR="#0000ff">const</FONT> MB&amp;) { }
+};
+
+<FONT COLOR="#008000">// Outer row loop generator</FONT>
+<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">int</FONT> N, <FONT COLOR="#0000ff">int</FONT> P, <FONT COLOR="#0000ff">int</FONT> i&gt;
+<FONT COLOR="#0000ff">struct</FONT> Outer2
+{
+	<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">typename</FONT> MR, <FONT COLOR="#0000ff">typename</FONT> MA, <FONT COLOR="#0000ff">typename</FONT> MB&gt;
+	<FONT COLOR="#0000ff">static</FONT> <FONT COLOR="#0000ff">void</FONT> Do(MR&amp; result, <FONT COLOR="#0000ff">const</FONT> MA&amp; A, <FONT COLOR="#0000ff">const</FONT> MB&amp; B)
+	{
+		Inner&lt;N, P, P&gt;::Do(result, A, B, i &ndash; 1);
+		Outer2&lt;N, P, i &ndash; 1&gt;::Do(result, A, B);
+	}<BR>};
+
+<FONT COLOR="#008000">// Termination for the outer row loop</FONT>
+<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">int</FONT> N, <FONT COLOR="#0000ff">int</FONT> P&gt;
+<FONT COLOR="#0000ff">struct</FONT> Outer2&lt;N, P, 0&gt;
+{
+	<FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">typename</FONT> MR, <FONT COLOR="#0000ff">typename</FONT> MA, <FONT COLOR="#0000ff">typename</FONT> MB&gt;
+	<FONT COLOR="#0000ff">static</FONT> <FONT COLOR="#0000ff">void</FONT> Do(MR&amp;, <FONT COLOR="#0000ff">const</FONT> MA&amp;, <FONT COLOR="#0000ff">const</FONT> MB&amp;) { }
+};
+
+<FONT COLOR="#008000">// Matrix multiplication function with full loop unrolling</FONT>
+<FONT COLOR="#000000"><FONT COLOR="#0000ff">template</FONT> &lt;<FONT COLOR="#0000ff">int</FONT> M, <FONT COLOR="#0000ff">int</FONT> N, <FONT COLOR="#0000ff">int</FONT> P&gt;</FONT>
+<FONT COLOR="#000000">Matrix&lt;M, P&gt; Multiply2(<FONT COLOR="#0000ff">const</FONT> Matrix&lt;M, N&gt;&amp; A, <FONT COLOR="#0000ff">const</FONT> Matrix&lt;N, P&gt;&amp; B)</FONT>
+<FONT COLOR="#000000">{</FONT>
+<FONT COLOR="#000000">	Matrix&lt;M, P&gt; result;</FONT>
+<FONT COLOR="#000000">	Outer2&lt;N, P, M&gt;::Do(result, A, B);</FONT>
+<FONT COLOR="#000000">	<FONT COLOR="#0000ff">return</FONT> result;<BR>}</FONT></PRE><P CLASS="western">
+	That is the fully unrolled version. The code it generates for
+	matrix/vector multiplication is quite nice:</P>
+	<PRE CLASS="codeblock">00401240  push        ecx  
+00401241  fld         dword ptr [ecx+18h] 
+00401244  fmul        dword ptr [eax] 
+00401246  fldz             
+00401248  fadd        st(1),st 
+0040124A  fxch        st(1) 
+0040124C  fstp        dword ptr [esp] 
+0040124F  fld         dword ptr [esp] 
+00401252  fld         dword ptr [ecx+1Ch] 
+00401255  fmul        dword ptr [eax+4] 
+00401258  faddp       st(1),st 
+0040125A  fstp        dword ptr [esp] 
+0040125D  fld         dword ptr [esp] 
+00401260  fld         dword ptr [ecx+20h] 
+00401263  fmul        dword ptr [eax+8] 
+00401266  faddp       st(1),st 
+00401268  fstp        dword ptr [edx+8] 
+0040126B  fld         dword ptr [ecx+0Ch] 
+0040126E  fmul        dword ptr [eax] 
+00401270  fadd        st,st(1) 
+00401272  fstp        dword ptr [esp] 
+00401275  fld         dword ptr [esp] 
+00401278  fld         dword ptr [ecx+10h] 
+0040127B  fmul        dword ptr [eax+4] 
+0040127E  faddp       st(1),st 
+00401280  fstp        dword ptr [esp] 
+00401283  fld         dword ptr [esp] 
+00401286  fld         dword ptr [ecx+14h] 
+00401289  fmul        dword ptr [eax+8] 
+0040128C  faddp       st(1),st 
+0040128E  fstp        dword ptr [edx+4] 
+00401291  fld         dword ptr [ecx] 
+00401293  fmul        dword ptr [eax] 
+00401295  faddp       st(1),st 
+00401297  fstp        dword ptr [esp] 
+0040129A  fld         dword ptr [esp] 
+0040129D  fld         dword ptr [ecx+4] 
+004012A0  fmul        dword ptr [eax+4] 
+004012A3  faddp       st(1),st 
+004012A5  fstp        dword ptr [esp] 
+004012A8  fld         dword ptr [esp] 
+004012AB  fld         dword ptr [ecx+8] 
+004012AE  fmul        dword ptr [eax+8] 
+004012B1  faddp       st(1),st 
+004012B3  fstp        dword ptr [edx] 
+004012B5  pop         ecx  
+004012B6  ret</PRE><P CLASS="western">
+	The matrix/matrix multiplication is unrolled similarly but not
+	completely. There are two function calls but everything else is
+	unrolled. The compiler is being pretty clever about how it weighs
+	code size against fast code.</P>
+	<P CLASS="western">The debug code, however, is a horror to behold.</P>
+</DIV>
+<P CLASS="western"><BR><BR>
+</P>
+</BODY>
+</HTML>
